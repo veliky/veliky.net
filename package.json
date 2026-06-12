@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "veliky.net",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -13,5 +13,9 @@
   },
   "dependencies": {
     "astro": "^6.4.6"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.4",
+    "prettier-plugin-astro": "^0.14.1"
   }
 }
