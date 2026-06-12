@@ -1,0 +1,56 @@
+/*
+ * Design tokens — SPEC §7. All colors, spacing and type scale as custom
+ * properties. Placeholder palette (dark background, green accent); values are
+ * sensible defaults and will be tuned later.
+ */
+:root {
+  /* ---- Color: terminal / pixel identity, dark theme, green accent ---- */
+  --color-bg: #0b0f0c;
+  --color-bg-raised: #111612;
+  --color-surface: #131a15;
+  --color-border: #25332a;
+
+  --color-text: #d4e0d6;
+  --color-text-muted: #8aa090;
+  --color-text-dim: #5f7466;
+
+  --color-accent: #4ade80; /* green */
+  --color-accent-bright: #86efac;
+  --color-accent-dim: #2f7d4f;
+  --color-on-accent: #07120b;
+
+  --color-focus: var(--color-accent-bright);
+
+  /* ---- Spacing scale ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* ---- Type families. Pixel font only for h1/large headings (SPEC §6) ---- */
+  --font-pixel:
+    "Press Start 2P", ui-monospace, monospace; /* placeholder pixel face */
+  --font-mono:
+    "JetBrains Mono", "IBM Plex Mono", ui-monospace, "Cascadia Code",
+    "Source Code Pro", Menlo, Consolas, monospace;
+
+  /* ---- Fluid type scale (clamp, SPEC §6) ---- */
+  --step--1: clamp(0.83rem, 0.78rem + 0.25vw, 0.95rem);
+  --step-0: clamp(1rem, 0.93rem + 0.35vw, 1.13rem);
+  --step-1: clamp(1.2rem, 1.07rem + 0.65vw, 1.5rem);
+  --step-2: clamp(1.44rem, 1.22rem + 1.1vw, 2rem);
+  --step-3: clamp(1.73rem, 1.36rem + 1.85vw, 2.66rem);
+  --step-4: clamp(2.07rem, 1.46rem + 3.05vw, 3.55rem);
+
+  /* ---- Layout ---- */
+  --container-max: 1180px; /* SPEC §6: ~1100–1200px */
+  --container-pad: var(--space-m);
+
+  /* ---- Misc ---- */
+  --radius: 4px;
+  --line-height: 1.6;
+}

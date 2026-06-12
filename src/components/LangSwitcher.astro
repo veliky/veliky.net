@@ -1,0 +1,47 @@
+---
+import { locales, localizedPath, type Locale } from "../i18n/config";
+
+interface Props {
+  current: Locale;
+  page?: string;
+}
+
+const { current, page = "/" } = Astro.props;
+const labels: Record<Locale, string> = { en: "EN", ru: "RU", es: "ES" };
+---
+
+<nav class="lang" aria-label="Language">
+  <ul>
+    {
+      locales.map((loc) => (
+        <li>
+          <a
+            href={localizedPath(loc, page)}
+            aria-current={loc === current ? "true" : undefined}
+            lang={loc}
+          >
+            {labels[loc]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .lang ul {
+    display: flex;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lang a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .lang a[aria-current="true"] {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+</style>

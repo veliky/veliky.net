@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+import { locales, localizedPath, type Locale } from "../i18n/config";
+import { meta } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  /** Locale-agnostic path of this page, e.g. '/' or '/photos'. */
+  page?: string;
+}
+
+const { locale, page = "/" } = Astro.props;
+const m = meta[locale];
+
+const site = Astro.site ?? new URL("https://veliky.net");
+const canonical = new URL(localizedPath(locale, page), site).href;
+
+// hreflang alternates: en/ru/es + x-default (SPEC §4/§10), mutual.
+const alternates = locales.map((loc) => ({
+  hreflang: loc,
+  href: new URL(localizedPath(loc, page), site).href,
+}));
+const xDefault = new URL(localizedPath("en", page), site).href;
+---
+
+<!doctype html>
+<html lang={m.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{m.title}</title>
+    <meta name="description" content={m.description} />
+    <link rel="canonical" href={canonical} />
+
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+
+    <!-- Open Graph / Twitter (og:image — content debt, added later) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={m.title} />
+    <meta property="og:description" content={m.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={m.lang} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0b0f0c" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

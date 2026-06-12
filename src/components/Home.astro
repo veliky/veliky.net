@@ -1,0 +1,157 @@
+---
+import LangSwitcher from "./LangSwitcher.astro";
+import type { Locale } from "../i18n/config";
+import { t } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+// Anchor sections of the one-pager (SPEC §5). Content is placeholder.
+const sections = [
+  { id: "what-i-do", nav: "nav.whatIDo", heading: "section.whatIDo" },
+  { id: "experience", nav: "nav.experience", heading: "section.experience" },
+  { id: "projects", nav: "nav.projects", heading: "section.projects" },
+  { id: "music", nav: "nav.music", heading: "section.music" },
+  { id: "contacts", nav: "nav.contacts", heading: "section.contacts" },
+] as const;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#hero" class="brand">Eugene&nbsp;Veliky</a>
+    <nav class="anchors" aria-label="Sections">
+      <ul>
+        {
+          sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{t(locale, s.nav)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <LangSwitcher current={locale} />
+  </div>
+</header>
+
+<main>
+  <!-- 1. Hero (SPEC §5.1) -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <pre
+        class="ascii"
+        aria-hidden="true">[ ASCII portrait — placeholder ]</pre>
+      <h1>Eugene Veliky</h1>
+      <p class="subtitle">{t(locale, "hero.subtitle")}</p>
+      <p class="location">{t(locale, "hero.location")}</p>
+      <p class="availability">{t(locale, "hero.availability")}</p>
+      <p class="contacts-stub">[ contacts — placeholder ]</p>
+    </div>
+  </section>
+
+  <!-- 2–5. Content sections (SPEC §5.2–5.5) -->
+  {
+    sections.map((s) => (
+      <section id={s.id} class="section">
+        <div class="container">
+          <h2>{t(locale, s.heading)}</h2>
+          <p class="placeholder">{t(locale, "placeholder")}</p>
+        </div>
+      </section>
+    ))
+  }
+</main>
+
+<!-- 6. Contacts / footer (SPEC §5.6) -->
+<footer class="site-footer">
+  <div class="container">
+    <p>© Eugene Veliky</p>
+  </div>
+</footer>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+    padding-block: var(--space-s);
+  }
+  .brand {
+    font-family: var(--font-pixel);
+    font-size: var(--step-0);
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  .anchors ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .anchors a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .anchors a:hover {
+    color: var(--color-accent);
+  }
+
+  .hero {
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+  .ascii {
+    color: var(--color-text-dim);
+    font-family: var(--font-mono);
+    margin: 0 0 var(--space-m);
+  }
+  h1 {
+    font-family: var(--font-pixel);
+    font-size: var(--step-4);
+    color: var(--color-accent);
+    margin: 0 0 var(--space-xs);
+  }
+  .subtitle {
+    font-size: var(--step-2);
+    margin: 0 0 var(--space-2xs);
+  }
+  .location {
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-s);
+  }
+  .availability {
+    color: var(--color-accent-bright);
+    margin: 0 0 var(--space-m);
+  }
+  .contacts-stub {
+    color: var(--color-text-dim);
+  }
+
+  .section {
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+  .section h2 {
+    font-family: var(--font-pixel);
+    font-size: var(--step-2);
+    color: var(--color-text);
+    margin: 0 0 var(--space-s);
+  }
+  .placeholder {
+    color: var(--color-text-dim);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-l);
+    color: var(--color-text-muted);
+  }
+</style>
