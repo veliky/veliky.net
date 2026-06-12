@@ -1,0 +1,57 @@
+---
+import { t } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+// Anchor navigation by section (SPEC §5/§6).
+const navItems = [
+  { id: "what-i-do", key: "nav.whatIDo" },
+  { id: "experience", key: "nav.experience" },
+  { id: "projects", key: "nav.projects" },
+  { id: "contacts", key: "nav.contacts" },
+] as const;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#hero" class="brand">Eugene&nbsp;Veliky</a>
+    <nav aria-label="Sections">
+      <ul>
+        {
+          navItems.map((i) => (
+            <li>
+              <a href={`#${i.id}`}>{t(locale, i.key)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    align-items: baseline;
+    padding-block: var(--space-s);
+  }
+  .brand {
+    font-family: var(--font-pixel);
+    text-decoration: none;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

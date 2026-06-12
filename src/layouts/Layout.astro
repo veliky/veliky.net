@@ -21,6 +21,26 @@ const alternates = locales.map((loc) => ({
   href: new URL(localizedPath(loc, page), site).href,
 }));
 const xDefault = new URL(localizedPath("en", page), site).href;
+
+// JSON-LD Person (SPEC §10). Canonical name + alternateName across locales;
+// identical on every locale.
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Eugene Veliky",
+  alternateName: ["Евгений Великий", "Eugenio Veliky", "Yevhen Velykyi"],
+  jobTitle: "Senior Frontend Engineer",
+  url: site.href,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Barcelona",
+    addressCountry: "ES",
+  },
+  sameAs: [
+    "https://github.com/veliky",
+    "https://www.linkedin.com/in/eugeneveliky/",
+  ],
+};
 ---
 
 <!doctype html>
@@ -41,7 +61,7 @@ const xDefault = new URL(localizedPath("en", page), site).href;
     }
     <link rel="alternate" hreflang="x-default" href={xDefault} />
 
-    <!-- Open Graph / Twitter (og:image — content debt, added later) -->
+    {/* Open Graph / Twitter (og:image — content debt, added later) */}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={m.title} />
     <meta property="og:description" content={m.description} />
@@ -52,6 +72,12 @@ const xDefault = new URL(localizedPath("en", page), site).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="theme-color" content="#0b0f0c" />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personLd)}
+      is:inline
+    />
   </head>
   <body>
     <slot />

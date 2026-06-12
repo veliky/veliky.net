@@ -1,0 +1,25 @@
+---
+import { t } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+// Copyright name is localized (SPEC §5); legal name is not shown on the site (SPEC §2).
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© {year} {t(locale, "name")}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-l);
+  }
+</style>

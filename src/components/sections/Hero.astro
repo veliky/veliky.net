@@ -1,0 +1,38 @@
+---
+import LangSwitcher from "../LangSwitcher.astro";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// h1 / visible name is localized (SPEC §5).
+---
+
+<section id="hero" class="hero">
+  <div class="container">
+    <pre class="ascii" aria-hidden="true">[ ASCII portrait — placeholder ]</pre>
+    <h1>{t(locale, "name")}</h1>
+    <p class="subtitle">{t(locale, "hero.subtitle")}</p>
+    <p class="location">{t(locale, "hero.location")}</p>
+    <p class="availability">{t(locale, "hero.availability")}</p>
+    <LangSwitcher current={locale} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-xl);
+  }
+  h1 {
+    font-family: var(--font-pixel);
+    font-size: var(--step-4);
+    margin: 0 0 var(--space-2xs);
+  }
+  .ascii {
+    color: var(--color-text-dim);
+    margin: 0 0 var(--space-m);
+  }
+</style>

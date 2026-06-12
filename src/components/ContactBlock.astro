@@ -1,0 +1,98 @@
+---
+import { t } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+// SPEC §8: WhatsApp button with prefilled text marking the source.
+// Number is a placeholder (separate WhatsApp Business line, set later).
+const waNumber = "34XXXXXXXXX";
+const waText = encodeURIComponent(t(locale, "contacts.whatsappText"));
+const waHref = `https://wa.me/${waNumber}?text=${waText}`;
+
+// SPEC §14: LinkedIn moves to /eugeneveliky/.
+const linkedinHref = "https://www.linkedin.com/in/eugeneveliky/";
+const githubHref = "https://github.com/veliky";
+---
+
+<ul class="contacts">
+  <li>
+    {
+      /* SPEC §8: email assembled client-side from parts; absent from static HTML. */
+    }
+    <a data-email-trigger href="#">{t(locale, "contacts.email")}</a>
+  </li>
+  <li>
+    <a href={waHref} rel="noopener">{t(locale, "contacts.whatsapp")}</a>
+  </li>
+  <li>
+    <a
+      href={linkedinHref}
+      rel="noopener"
+      aria-label={t(locale, "contacts.linkedin")}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 9.5H5.67V18h2.67V9.5zM7 5.88A1.54 1.54 0 1 0 7 8.96a1.54 1.54 0 0 0 0-3.08zM18.34 18v-4.66c0-2.49-1.33-3.65-3.1-3.65-1.43 0-2.07.79-2.43 1.34V9.5h-2.67V18h2.67v-4.5c0-1.18.22-2.32 1.68-2.32 1.44 0 1.46 1.35 1.46 2.4V18h2.72z"
+        ></path>
+      </svg>
+      <span>{t(locale, "contacts.linkedin")}</span>
+    </a>
+  </li>
+  <li>
+    <a
+      href={githubHref}
+      rel="noopener"
+      aria-label={t(locale, "contacts.github")}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.22.66-.48v-1.7c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.57.67.48A10 10 0 0 0 12 2z"
+        ></path>
+      </svg>
+      <span>{t(locale, "contacts.github")}</span>
+    </a>
+  </li>
+</ul>
+
+<script>
+  // Build the address from parts so it never appears in the static HTML.
+  const parts = ["eugene", "veliky.net"];
+  document.querySelectorAll("[data-email-trigger]").forEach((el) => {
+    const addr = parts[0] + "@" + parts[1];
+    el.setAttribute("href", "mailto:" + addr);
+    el.textContent = addr;
+  });
+</script>
+
+<style>
+  .contacts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+  .contacts a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+  }
+</style>

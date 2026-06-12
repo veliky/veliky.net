@@ -1,0 +1,18 @@
+---
+import ContactBlock from "../ContactBlock.astro";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section id="contacts" class="section">
+  <div class="container">
+    <h2>{t(locale, "section.contacts")}</h2>
+    <ContactBlock locale={locale} />
+  </div>
+</section>

@@ -22,22 +22,24 @@ export const meta: Record<Locale, Meta> = {
   ru: {
     lang: "ru",
     title:
-      "Eugene Veliky — Senior Frontend-разработчик (Vue.js / WordPress) · Барселона",
+      "Евгений Великий — Senior Frontend-разработчик (Vue.js / WordPress) · Барселона",
     description:
       "Senior Frontend-разработчик из Барселоны. Приложения на Vue/Nuxt, разработка на WordPress/WooCommerce, поддержка и оптимизация существующих сайтов.",
   },
   es: {
     lang: "es",
     title:
-      "Eugene Veliky — Senior Frontend Engineer (Vue.js / WordPress) · Barcelona",
+      "Eugenio Veliky — Senior Frontend Engineer (Vue.js / WordPress) · Barcelona",
     description:
       "Senior Frontend Engineer en Barcelona. Aplicaciones Vue/Nuxt, desarrollo WordPress/WooCommerce, mantenimiento y optimización de sitios existentes.",
   },
 };
 
-/** UI strings used in section placeholders. Refine when real content lands. */
+/** UI chrome strings (section content lives in content collections). */
 export const ui: Record<Locale, Record<string, string>> = {
   en: {
+    // Visible name — localized everywhere in the UI (SPEC §5/§2).
+    name: "Eugene Veliky",
     "hero.subtitle": "Senior Frontend Engineer",
     "hero.location": "Barcelona",
     "hero.availability":
@@ -45,16 +47,20 @@ export const ui: Record<Locale, Record<string, string>> = {
     "nav.whatIDo": "What I do",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
-    "nav.music": "Music",
     "nav.contacts": "Contacts",
     "section.whatIDo": "What I do",
     "section.experience": "Experience",
     "section.projects": "Projects",
-    "section.music": "Music",
     "section.contacts": "Contacts",
-    placeholder: "Content coming soon.",
+    "cta.getInTouch": "Get in touch",
+    "contacts.email": "Email",
+    "contacts.whatsapp": "WhatsApp",
+    "contacts.linkedin": "LinkedIn",
+    "contacts.github": "GitHub",
+    "contacts.whatsappText": "Hi Eugene, I'm writing from veliky.net — ",
   },
   ru: {
+    name: "Евгений Великий",
     "hero.subtitle": "Senior Frontend-разработчик",
     "hero.location": "Барселона",
     "hero.availability":
@@ -62,16 +68,20 @@ export const ui: Record<Locale, Record<string, string>> = {
     "nav.whatIDo": "Чем занимаюсь",
     "nav.experience": "Опыт",
     "nav.projects": "Проекты",
-    "nav.music": "Музыка",
     "nav.contacts": "Контакты",
     "section.whatIDo": "Чем занимаюсь",
     "section.experience": "Опыт",
     "section.projects": "Проекты",
-    "section.music": "Музыка",
     "section.contacts": "Контакты",
-    placeholder: "Контент скоро появится.",
+    "cta.getInTouch": "Напишите",
+    "contacts.email": "Email",
+    "contacts.whatsapp": "WhatsApp",
+    "contacts.linkedin": "LinkedIn",
+    "contacts.github": "GitHub",
+    "contacts.whatsappText": "Привет, Eugene! Пишу с veliky.net — ",
   },
   es: {
+    name: "Eugenio Veliky",
     "hero.subtitle": "Senior Frontend Engineer",
     "hero.location": "Barcelona",
     "hero.availability":
@@ -79,14 +89,17 @@ export const ui: Record<Locale, Record<string, string>> = {
     "nav.whatIDo": "Qué hago",
     "nav.experience": "Experiencia",
     "nav.projects": "Proyectos",
-    "nav.music": "Música",
     "nav.contacts": "Contacto",
     "section.whatIDo": "Qué hago",
     "section.experience": "Experiencia",
     "section.projects": "Proyectos",
-    "section.music": "Música",
     "section.contacts": "Contacto",
-    placeholder: "Contenido próximamente.",
+    "cta.getInTouch": "Escríbeme",
+    "contacts.email": "Email",
+    "contacts.whatsapp": "WhatsApp",
+    "contacts.linkedin": "LinkedIn",
+    "contacts.github": "GitHub",
+    "contacts.whatsappText": "Hola Eugene, te escribo desde veliky.net — ",
   },
 };
 

@@ -1,0 +1,51 @@
+---
+import { render } from "astro:content";
+import { byLocale } from "../../i18n/content";
+import { t } from "../../i18n/ui";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const services = await byLocale("services", locale);
+const rendered = await Promise.all(
+  services.map(async (entry) => ({
+    title: entry.data.title,
+    Content: (await render(entry)).Content,
+  })),
+);
+---
+
+<section id="what-i-do" class="section">
+  <div class="container">
+    <h2>{t(locale, "section.whatIDo")}</h2>
+    <ul class="services">
+      {
+        rendered.map(({ title, Content }) => (
+          <li>
+            <h3>{title}</h3>
+            <Content />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="cta">
+      <a href="#contacts">{t(locale, "cta.getInTouch")}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+  h3 {
+    margin: 0 0 var(--space-2xs);
+  }
+</style>
