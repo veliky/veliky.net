@@ -31,12 +31,11 @@
   --space-xl: 4rem;
   --space-2xl: 6rem;
 
-  /* ---- Type families. Pixel font only for h1/large headings (SPEC §6) ---- */
-  --font-pixel:
-    "Press Start 2P", ui-monospace, monospace; /* placeholder pixel face */
+  /* ---- Type families. Pixel font only for h1/headings/labels (SPEC §6) ---- */
+  --font-pixel: "Tiny5", ui-monospace, monospace;
   --font-mono:
-    "JetBrains Mono", "IBM Plex Mono", ui-monospace, "Cascadia Code",
-    "Source Code Pro", Menlo, Consolas, monospace;
+    "IBM Plex Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,
+    Consolas, monospace;
 
   /* ---- Fluid type scale (clamp, SPEC §6) ---- */
   --step--1: clamp(0.83rem, 0.78rem + 0.25vw, 0.95rem);

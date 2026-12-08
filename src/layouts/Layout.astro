@@ -50,6 +50,24 @@ const personLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
+    {
+      /* Preload above-the-fold fonts: pixel face for h1, mono for body (SPEC §9). */
+    }
+    <link
+      rel="preload"
+      href="/fonts/tiny5-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
     <title>{m.title}</title>
     <meta name="description" content={m.description} />
     <link rel="canonical" href={canonical} />

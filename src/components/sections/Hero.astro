@@ -9,30 +9,63 @@ interface Props {
 
 const { locale } = Astro.props;
 // h1 / visible name is localized (SPEC §5).
+// ASCII portrait is a placeholder; real art is dropped in later (one edit).
+const asciiPlaceholder = String.raw`
+  .-----------.
+  |  ^     ^  |
+  |     <     |
+  |  \_____/  |
+  '-----------'
+   [ portrait ]
+`;
 ---
 
 <section id="hero" class="hero">
-  <div class="container">
-    <pre class="ascii" aria-hidden="true">[ ASCII portrait — placeholder ]</pre>
-    <h1>{t(locale, "name")}</h1>
-    <p class="subtitle">{t(locale, "hero.subtitle")}</p>
-    <p class="location">{t(locale, "hero.location")}</p>
-    <p class="availability">{t(locale, "hero.availability")}</p>
-    <LangSwitcher current={locale} />
+  <div class="container hero-inner">
+    <pre class="ascii" aria-hidden="true">{asciiPlaceholder}</pre>
+    <div class="intro">
+      <h1>{t(locale, "name")}</h1>
+      <p class="subtitle">{t(locale, "hero.subtitle")}</p>
+      <p class="location">{t(locale, "hero.location")}</p>
+      <p class="availability">{t(locale, "hero.availability")}</p>
+      <LangSwitcher current={locale} />
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: var(--space-xl);
+    padding-block: var(--space-2xl) var(--space-xl);
   }
-  h1 {
-    font-family: var(--font-pixel);
-    font-size: var(--step-4);
-    margin: 0 0 var(--space-2xs);
+  .hero-inner {
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .hero-inner {
+      grid-template-columns: auto 1fr;
+    }
   }
   .ascii {
-    color: var(--color-text-dim);
+    margin: 0;
+    color: var(--color-accent-dim);
+    font-size: var(--step-0);
+    line-height: 1.1;
+  }
+  h1 {
+    margin: 0 0 var(--space-2xs);
+  }
+  .subtitle {
+    font-size: var(--step-1);
+    margin: 0 0 var(--space-3xs);
+  }
+  .location {
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-s);
+  }
+  .availability {
+    color: var(--color-accent-bright);
     margin: 0 0 var(--space-m);
   }
 </style>

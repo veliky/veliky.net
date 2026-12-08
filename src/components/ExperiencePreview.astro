@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  order: number;
+  alt: string;
+}
+
+const { order, alt } = Astro.props;
+
+// Resolve placeholder crops by order (exp-1.png … exp-4.png). Real per-company
+// crops are content debt; the pipeline (astro:assets, lazy, sizes) is real.
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/experience/*.png",
+  { eager: true },
+);
+const src = images[`../assets/experience/exp-${order}.png`]?.default;
+---
+
+{
+  src && (
+    <div class="duotone">
+      <Image
+        src={src}
+        alt={alt}
+        widths={[300, 600]}
+        sizes="(max-width: 720px) 100vw, 320px"
+        loading="lazy"
+      />
+    </div>
+  )
+}
+
+<style>
+  /* Duotone (SPEC §6): grayscale image tinted to the site green over dark. */
+  .duotone {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+  }
+  .duotone :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(1) contrast(1.05) brightness(0.95);
+  }
+  .duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    mix-blend-mode: color;
+    pointer-events: none;
+  }
+</style>

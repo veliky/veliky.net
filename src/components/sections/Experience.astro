@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import ExperiencePreview from "../ExperiencePreview.astro";
 import { byLocale } from "../../i18n/content";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../i18n/config";
@@ -24,16 +25,24 @@ const cards = await Promise.all(
     <div class="cards">
       {
         cards.map(({ data, Content }) => (
-          <details class="card">
-            <summary>
-              <span class="role">{data.role}</span>
-              <span class="company">{data.company}</span>
-              <span class="dates">{data.dates}</span>
-            </summary>
-            <div class="body">
-              <Content />
-            </div>
-          </details>
+          <article class="card">
+            <ExperiencePreview
+              order={data.order}
+              alt={`${data.company} — ${t(locale, "experience.previewAlt")}`}
+            />
+            <details>
+              <summary>
+                <span class="meta">
+                  <span class="role">{data.role}</span>
+                  <span class="company">{data.company}</span>
+                  <span class="dates">{data.dates}</span>
+                </span>
+              </summary>
+              <div class="body">
+                <Content />
+              </div>
+            </details>
+          </article>
         ))
       }
     </div>
@@ -43,22 +52,59 @@ const cards = await Promise.all(
 <style>
   .cards {
     display: grid;
-    gap: var(--space-s);
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   }
   .card {
     border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    display: grid;
+    gap: var(--space-s);
     padding: var(--space-s);
+    transition: border-color 150ms ease;
   }
+  .card:hover {
+    border-color: var(--color-accent-dim);
+  }
+  /* Custom disclosure marker in the pixel/terminal idiom. */
   summary {
     cursor: pointer;
+    list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-s);
+    align-items: flex-start;
+    gap: var(--space-2xs);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: "[+]";
+    color: var(--color-accent);
+    font-family: var(--font-pixel);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  details[open] summary::before {
+    content: "[–]";
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+  .role {
+    font-weight: 700;
   }
   .company {
     color: var(--color-text-muted);
   }
   .dates {
     color: var(--color-text-dim);
+    font-size: var(--step--1);
+  }
+  .body {
+    margin-top: var(--space-s);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-s);
   }
 </style>
