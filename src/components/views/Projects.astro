@@ -24,17 +24,17 @@ async function toCard(entry: (typeof work)[number] | (typeof pets)[number]) {
   return { data: entry.data, Content: (await render(entry)).Content };
 }
 
-// Employers are already ordered newest first (`order`).
-const workGroups = (
+// One continuous grid, newest employer first; within an employer by `order`.
+const employerByKey = new Map(employers.map((e) => [e.data.key, e.data]));
+const workCards = (
   await Promise.all(
-    employers.map(async (employer) => ({
-      employer: employer.data,
-      cards: await Promise.all(
-        work.filter((w) => w.data.employer === employer.data.key).map(toCard),
-      ),
-    })),
+    employers.flatMap((employer) =>
+      work
+        .filter((w) => w.data.employer === employer.data.key)
+        .map(async (w) => ({ ...(await toCard(w)), employer: employer.data })),
+    ),
   )
-).filter((g) => g.cards.length > 0);
+).filter((c) => employerByKey.has(c.employer.key));
 const petCards = await Promise.all(pets.map(toCard));
 ---
 
@@ -54,44 +54,35 @@ const petCards = await Promise.all(pets.map(toCard));
 
     <section id="work" aria-labelledby="work-title">
       <h2 id="work-title">{t(locale, "projects.workTitle")}</h2>
-      <p class="intro">{t(locale, "projects.workIntro")}</p>
-      {
-        workGroups.map(({ employer, cards }) => (
-          <div class="group">
-            <h3 class="employer">
-              <a href={employerPath(locale, employer.key)}>
-                {employer.company}
-              </a>
-              <span class="dates">{employer.dates}</span>
-            </h3>
-            <ul class="cards-grid">
-              {cards.map(({ data, Content }) => (
-                <li>
-                  <ProjectCard
-                    locale={locale}
-                    title={data.title}
-                    summary={data.summary}
-                    url={data.url}
-                    archived={data.archived}
-                    links={data.links}
-                    image={data.image}
-                    imageFit={data.imageFit}
-                    level={3}
-                  >
-                    <Content />
-                  </ProjectCard>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      <ul class="cards-grid dense">
+        {
+          workCards.map(({ data, Content, employer }) => (
+            <li>
+              <ProjectCard
+                locale={locale}
+                title={data.title}
+                summary={data.summary}
+                url={data.url}
+                archived={data.archived}
+                links={data.links}
+                image={data.image}
+                imageFit={data.imageFit}
+                badge={`${employer.company} · ${employer.dates.replace(/ /g, "\u00a0").replace(/[-–]/g, "\u2060$&\u2060")}`}
+                badgeHref={employerPath(locale, employer.key)}
+                compact
+                level={3}
+              >
+                <Content />
+              </ProjectCard>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section id="pet" aria-labelledby="pet-title">
       <h2 id="pet-title">{t(locale, "projects.petTitle")}</h2>
-      <p class="intro">{t(locale, "projects.petIntro")}</p>
-      <ul class="cards-grid">
+      <ul class="cards-grid dense">
         {
           petCards.map(({ data, Content }) => (
             <li>
@@ -104,6 +95,7 @@ const petCards = await Promise.all(pets.map(toCard));
                 links={data.links}
                 image={data.image}
                 imageFit={data.imageFit}
+                compact
                 level={3}
               >
                 <Content />
@@ -121,7 +113,7 @@ const petCards = await Promise.all(pets.map(toCard));
     margin: 0 0 var(--space-s);
   }
   h2 {
-    margin: var(--space-l) 0 var(--space-xs);
+    margin: var(--space-l) 0 var(--space-s);
   }
   .intro {
     max-width: 70ch;
@@ -136,22 +128,24 @@ const petCards = await Promise.all(pets.map(toCard));
     flex-wrap: wrap;
     gap: var(--space-2xs) var(--space-s);
   }
-  .group {
-    margin-top: var(--space-m);
+  /* Dense grid: 2 columns on phones, 3 on tablets, 4 on desktops, 5 wide. */
+  .dense {
+    gap: var(--space-s);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .employer {
-    margin: 0 0 var(--space-xs);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-3xs) var(--space-s);
-    font-size: var(--step-1);
+  @media (min-width: 48rem) {
+    .dense {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
-  .dates {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    text-transform: none;
-    text-shadow: none;
+  @media (min-width: 64rem) {
+    .dense {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 100rem) {
+    .dense {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
   }
 </style>
