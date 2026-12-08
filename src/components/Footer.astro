@@ -42,8 +42,10 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-s) var(--space-m);
+    /* Copyright and Get in touch centered as one row (stacked on phones). */
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-s) var(--space-l);
   }
   .footer-inner p {
     margin: 0;
