@@ -16,8 +16,9 @@ const { href, company, role, dates, more, cover } = Astro.props;
 
 {
   /* Employer tile in the old site's style: a grayscale screenshot that gets
-     its color back on hover, with a green caption that slides up to show the
-     role, the years and "Read more >>". */
+     its color back on hover; the green caption with the company name stays
+     as a bar at the bottom (role, years and "Read more >>" are kept in the
+     markup but collapsed, so the caption never covers the cover). */
 }
 <a class="tile" href={href}>
   {
@@ -167,10 +168,6 @@ const { href, company, role, dates, more, cover } = Astro.props;
     filter: none;
     transform: scale(1.03);
   }
-  .tile:hover .details,
-  .tile:focus-visible .details {
-    grid-template-rows: 1fr;
-  }
   .tile:focus-visible {
     outline-offset: 3px;
   }
@@ -185,19 +182,8 @@ const { href, company, role, dates, more, cover } = Astro.props;
       aspect-ratio: 16 / 10;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .details {
-      grid-template-rows: 1fr;
-    }
-  }
-  /* Touch screens have no hover: show everything. */
+  /* Touch screens have no hover. */
   @media (hover: none) {
-    .details {
-      grid-template-rows: 1fr;
-    }
-    .details-inner {
-      opacity: 1;
-    }
     .tile-img {
       filter: grayscale(0.3);
     }
