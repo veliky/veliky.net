@@ -35,9 +35,12 @@ const cards = await Promise.all(
               )}
             </h3>
             <p class="summary">{data.summary}</p>
-            <div class="body">
-              <Content />
-            </div>
+            <details>
+              <summary>{t(locale, "projects.more")}</summary>
+              <div class="body">
+                <Content />
+              </div>
+            </details>
             {data.links && data.links.length > 0 && (
               <ul class="links">
                 {data.links.map((link) => (
@@ -65,7 +68,7 @@ const cards = await Promise.all(
   .card {
     border: 1px solid var(--color-border);
     background: var(--color-surface);
-    padding: var(--space-m);
+    padding: var(--space-s) var(--space-m);
     transition: border-color 150ms ease;
   }
   .card:hover {
@@ -91,6 +94,25 @@ const cards = await Promise.all(
   }
   .links a::before {
     content: "→ ";
+  }
+  details {
+    margin-top: var(--space-s);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--color-accent);
+    font-size: var(--step--1);
+  }
+  summary:hover {
+    color: var(--color-accent-bright);
+  }
+  .body {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+  .body :global(p) {
+    margin: 0 0 var(--space-xs);
   }
   .summary {
     color: var(--color-text-muted);

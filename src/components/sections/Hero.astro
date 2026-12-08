@@ -1,5 +1,6 @@
 ---
-import LangSwitcher from "../LangSwitcher.astro";
+import { getImage } from "astro:assets";
+import portrait from "../../assets/portrait.png";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../i18n/config";
 
@@ -9,33 +10,34 @@ interface Props {
 
 const { locale } = Astro.props;
 // h1 / visible name is localized (SPEC §5).
-// ASCII portrait is a placeholder; real art is dropped in later (one edit).
-const asciiPlaceholder = String.raw`
-  .-----------.
-  |  ^     ^  |
-  |     <     |
-  |  \_____/  |
-  '-----------'
-   [ portrait ]
-`;
+
+// The portrait is the old site's ASCII-art avatar, kept as an alpha mask:
+// the glyphs take the theme's accent color, so one optimized asset works in
+// light and dark. 516x600 source (2x) shown at 258x300 CSS px.
+const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
 ---
 
 <section id="hero" class="hero">
   <div class="container hero-inner">
-    <pre class="ascii" aria-hidden="true">{asciiPlaceholder}</pre>
+    <div
+      class="portrait"
+      role="img"
+      aria-label={t(locale, "hero.portraitAlt")}
+      style={`--portrait: url("${mask.src}")`}
+    >
+    </div>
     <div class="intro">
       <h1>{t(locale, "name")}</h1>
       <p class="subtitle">{t(locale, "hero.subtitle")}</p>
       <p class="location">{t(locale, "hero.location")}</p>
       <p class="availability">{t(locale, "hero.availability")}</p>
-      <LangSwitcher current={locale} />
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: var(--space-2xl) var(--space-xl);
+    padding-block: var(--space-xl);
   }
   .hero-inner {
     display: grid;
@@ -45,13 +47,20 @@ const asciiPlaceholder = String.raw`
   @media (min-width: 48rem) {
     .hero-inner {
       grid-template-columns: auto 1fr;
+      gap: var(--space-xl);
     }
   }
-  .ascii {
-    margin: 0;
-    color: var(--color-accent-dim);
-    font-size: var(--step-0);
-    line-height: 1.1;
+  .portrait {
+    width: min(258px, 70vw);
+    aspect-ratio: 258 / 300;
+    background-color: var(--color-accent);
+    -webkit-mask: var(--portrait) center / contain no-repeat;
+    mask: var(--portrait) center / contain no-repeat;
+  }
+  @supports not ((mask-image: none) or (-webkit-mask-image: none)) {
+    .portrait {
+      display: none;
+    }
   }
   h1 {
     margin: 0 0 var(--space-2xs);
@@ -66,6 +75,6 @@ const asciiPlaceholder = String.raw`
   }
   .availability {
     color: var(--color-accent-bright);
-    margin: 0 0 var(--space-m);
+    margin: 0;
   }
 </style>

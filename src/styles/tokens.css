@@ -1,28 +1,32 @@
 /*
  * Design tokens — SPEC §7. All colors, spacing and type scale as custom
- * properties. Placeholder palette (dark background, green accent); values are
- * sensible defaults and will be tuned later.
+ * properties. Placeholder palette (green accent); values are sensible defaults
+ * and will be tuned later.
+ *
+ * Themes: every color is a light-dark(light, dark) pair. `color-scheme`
+ * follows the system by default; the theme toggle sets data-theme="light" or
+ * "dark" on <html> to override it (see Layout.astro / ThemeToggle.astro).
+ * All text colors meet WCAG AA (>= 4.5:1) on bg and surface in both schemes.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 
-  /* ---- Color: terminal / pixel identity, dark theme, green accent ---- */
-  --color-bg: #0b0f0c;
-  --color-bg-raised: #111612;
-  --color-surface: #131a15;
-  --color-border: #25332a;
+  /* ---- Color: terminal / pixel identity, green accent ---- */
+  --color-bg: light-dark(#f7f8f4, #0b0f0c);
+  --color-bg-raised: light-dark(#ffffff, #111612);
+  --color-surface: light-dark(#ffffff, #131a15);
+  --color-border: light-dark(#9fb0a4, #25332a);
 
-  --color-text: #d4e0d6;
-  --color-text-muted: #8aa090;
-  --color-text-dim: #738b7b;
+  --color-text: light-dark(#0b0f0c, #d4e0d6);
+  --color-text-muted: light-dark(#3b4a40, #8aa090);
+  --color-text-dim: light-dark(#4a5a50, #738b7b);
 
-  --color-accent: #4ade80; /* green */
-  --color-accent-bright: #86efac;
-  --color-accent-dim: #5a9a6c;
-  --color-on-accent: #07120b;
+  --color-accent: light-dark(#166534, #4ade80); /* green */
+  --color-accent-bright: light-dark(#14532d, #86efac);
+  --color-accent-dim: light-dark(#3f6b4f, #5a9a6c);
+  --color-on-accent: light-dark(#f7f8f4, #07120b);
 
   --color-focus: var(--color-accent-bright);
-
   /* ---- Spacing scale ---- */
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
@@ -56,27 +60,10 @@
   --line-height: 1.6;
 }
 
-/*
- * Light theme, follows the system setting (prefers-color-scheme: light).
- * Same pixel / terminal identity: near-black text on an off-white background,
- * dark green accent. All text colors meet WCAG AA (>= 4.5:1) on bg and surface.
- */
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-
-    --color-bg: #f7f8f4;
-    --color-bg-raised: #ffffff;
-    --color-surface: #ffffff;
-    --color-border: #9fb0a4;
-
-    --color-text: #0b0f0c;
-    --color-text-muted: #3b4a40;
-    --color-text-dim: #4a5a50;
-
-    --color-accent: #166534;
-    --color-accent-bright: #14532d;
-    --color-accent-dim: #3f6b4f;
-    --color-on-accent: #f7f8f4;
-  }
+/* Explicit override from the theme toggle; absent = follow the system. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

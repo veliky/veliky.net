@@ -40,6 +40,15 @@ export const ui: Record<Locale, Record<string, string>> = {
   en: {
     // Visible name — localized everywhere in the UI (SPEC §5/§2).
     name: "Eugene Veliky",
+    "hero.portraitAlt": "Portrait of Eugene Veliky in ASCII art",
+    "nav.label": "Sections",
+    "nav.menu": "Menu",
+    "lang.label": "Language",
+    "theme.label": "Theme",
+    "theme.system": "System theme",
+    "theme.light": "Light theme",
+    "theme.dark": "Dark theme",
+    "projects.more": "More",
     "hero.subtitle": "Senior Full-Stack Engineer",
     "hero.location": "Barcelona",
     "hero.availability":
@@ -61,6 +70,15 @@ export const ui: Record<Locale, Record<string, string>> = {
   },
   ru: {
     name: "Евгений Великий",
+    "hero.portraitAlt": "Портрет Евгения Великого в стиле ASCII-арта",
+    "nav.label": "Разделы",
+    "nav.menu": "Меню",
+    "lang.label": "Язык",
+    "theme.label": "Тема",
+    "theme.system": "Системная тема",
+    "theme.light": "Светлая тема",
+    "theme.dark": "Тёмная тема",
+    "projects.more": "Подробнее",
     "hero.subtitle": "Senior Full-Stack разработчик",
     "hero.location": "Барселона",
     "hero.availability":
@@ -82,6 +100,15 @@ export const ui: Record<Locale, Record<string, string>> = {
   },
   es: {
     name: "Eugenio Veliky",
+    "hero.portraitAlt": "Retrato de Eugenio Veliky en arte ASCII",
+    "nav.label": "Secciones",
+    "nav.menu": "Menú",
+    "lang.label": "Idioma",
+    "theme.label": "Tema",
+    "theme.system": "Tema del sistema",
+    "theme.light": "Tema claro",
+    "theme.dark": "Tema oscuro",
+    "projects.more": "Más información",
     "hero.subtitle": "Senior Full-Stack Engineer",
     "hero.location": "Barcelona",
     "hero.availability":

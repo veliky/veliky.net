@@ -88,15 +88,71 @@ const personLd = {
     <link rel="icon" href="/favicon.ico" />
     <meta
       name="theme-color"
+      data-scheme="dark"
       content="#0b0f0c"
       media="(prefers-color-scheme: dark)"
     />
     <meta
       name="theme-color"
+      data-scheme="light"
       content="#f7f8f4"
       media="(prefers-color-scheme: light)"
     />
 
+    {
+      /* Theme bootstrap: runs before first paint so there is no flash.
+         Saved choice ("light" | "dark") goes on <html data-theme>; no saved
+         choice = follow the system (CSS color-scheme). Also exposes
+         window.__theme for the toggle. */
+    }
+    <script is:inline>
+      (function () {
+        var KEY = "theme";
+        var root = document.documentElement;
+        var bar = { dark: "#0b0f0c", light: "#f7f8f4" };
+        root.classList.add("js");
+
+        function read() {
+          try {
+            var v = localStorage.getItem(KEY);
+            return v === "light" || v === "dark" ? v : "system";
+          } catch (e) {
+            return "system";
+          }
+        }
+        function apply(mode) {
+          if (mode === "light" || mode === "dark") {
+            root.dataset.theme = mode;
+          } else {
+            delete root.dataset.theme;
+          }
+          // Keep the browser UI color in step with the chosen theme.
+          document
+            .querySelectorAll('meta[name="theme-color"]')
+            .forEach(function (m) {
+              var scheme = m.getAttribute("data-scheme");
+              if (mode === "system") {
+                m.media = "(prefers-color-scheme: " + scheme + ")";
+                m.content = bar[scheme];
+              } else {
+                m.media = "all";
+                m.content = bar[mode];
+              }
+            });
+        }
+        window.__theme = {
+          get: read,
+          set: function (mode) {
+            try {
+              if (mode === "system") localStorage.removeItem(KEY);
+              else localStorage.setItem(KEY, mode);
+            } catch (e) {}
+            apply(mode);
+          },
+        };
+        apply(read());
+      })();
+    </script>
     <script
       type="application/ld+json"
       set:html={JSON.stringify(personLd)}
