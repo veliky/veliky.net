@@ -73,6 +73,12 @@ const maskLight = await getImage({
   .hero {
     padding-block: clamp(var(--space-m), 5vh, var(--space-xl));
   }
+  /* Stacked layout (phones): center the portrait. */
+  @media (max-width: 33.99rem) {
+    .portrait {
+      justify-self: center;
+    }
+  }
   /* Phone: one column. Tablet / small laptop: portrait + text, skills below.
      Wide screen: portrait | text | skills in one row. */
   .card {
@@ -122,7 +128,14 @@ const maskLight = await getImage({
     width: min(220px, 50vw);
     aspect-ratio: 258 / 300;
     --portrait-active: var(--portrait);
-    background-color: var(--color-accent);
+    /* Muted: the accent pulled towards the card background and slightly
+       transparent, so the glyphs are dimmer and less saturated. */
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent) 62%,
+      var(--color-bg-raised)
+    );
+    opacity: 0.85;
     -webkit-mask: var(--portrait-active) center / contain no-repeat;
     mask: var(--portrait-active) center / contain no-repeat;
   }
@@ -130,13 +143,21 @@ const maskLight = await getImage({
      was made. Dark ink on the light card instead of pale glyphs. */
   :global(:root[data-theme="light"]) .portrait {
     --portrait-active: var(--portrait-light);
-    background-color: var(--color-accent-bright);
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent-bright) 75%,
+      var(--color-bg-raised)
+    );
   }
   @media (prefers-color-scheme: light) {
     :global(:root:not([data-theme])) .portrait,
     :global(:root:not([data-theme="dark"])) .portrait {
       --portrait-active: var(--portrait-light);
-      background-color: var(--color-accent-bright);
+      background-color: color-mix(
+        in srgb,
+        var(--color-accent-bright) 75%,
+        var(--color-bg-raised)
+      );
     }
   }
   /* Short screens (landscape phones, wide laptops): smaller portrait. */
