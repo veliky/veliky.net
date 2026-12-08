@@ -153,7 +153,11 @@ const external = url && !url.startsWith("/");
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: transform var(--t-slow) var(--ease);
+    /* Same muted treatment as the Experience tiles (shared token). */
+    filter: var(--tile-img-filter);
+    transition:
+      filter var(--t-slow) var(--ease),
+      transform var(--t-slow) var(--ease);
   }
   /* Logos and phone mockups: whole image on a light backdrop. */
   .fit-contain {
@@ -163,8 +167,16 @@ const external = url && !url.startsWith("/");
     object-fit: contain;
     padding: var(--space-s);
   }
-  .pcard.linked:hover .shot img {
+  .pcard:hover .shot img,
+  .pcard:focus-within .shot img {
+    filter: var(--tile-img-filter-hover);
     transform: scale(1.03);
+  }
+  /* Touch screens have no hover. */
+  @media (hover: none) {
+    .shot img {
+      filter: var(--tile-img-filter-touch);
+    }
   }
   .body {
     display: flex;

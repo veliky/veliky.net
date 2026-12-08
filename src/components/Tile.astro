@@ -72,7 +72,7 @@ const { href, company, role, dates, more, cover } = Astro.props;
     height: 100%;
     object-fit: cover;
     object-position: top left;
-    filter: grayscale(1) brightness(0.8);
+    filter: var(--tile-img-filter);
     transition:
       filter var(--t-slow) var(--ease),
       transform var(--t-slow) var(--ease);
@@ -165,7 +165,7 @@ const { href, company, role, dates, more, cover } = Astro.props;
 
   .tile:hover .tile-img,
   .tile:focus-visible .tile-img {
-    filter: none;
+    filter: var(--tile-img-filter-hover);
     transform: scale(1.03);
   }
   .tile:focus-visible {
@@ -185,7 +185,7 @@ const { href, company, role, dates, more, cover } = Astro.props;
   /* Touch screens have no hover. */
   @media (hover: none) {
     .tile-img {
-      filter: grayscale(0.3);
+      filter: var(--tile-img-filter-touch);
     }
   }
 </style>

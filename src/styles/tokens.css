@@ -23,11 +23,16 @@
      bg-darken #1a1923 and dark2 #201f2c; light: mirrored steps). */
   --color-section-darker: light-dark(#e9e8f0, #1a1923);
   --color-section-lighter: light-dark(#f8f7fb, #201f2c);
-  /* Footer: own tinted background, a subtle top-to-bottom gradient
-     (page bg -> faint green tint). Opaque, so the fixed bottom-right haze
-     never tints it left-to-right. */
-  --color-footer-top: var(--color-bg);
-  --color-footer-bottom: light-dark(#e9eeec, #1d2b2e);
+  /* Footer glow behind the centered copyright + Get in touch group:
+     soft teal, low alpha, both themes. */
+  --footer-glow: light-dark(rgb(33 107 88 / 0.16), rgb(53 175 149 / 0.2));
+
+  /* Photo treatment shared by Experience tiles and Projects cards: muted by
+     default, full colour on hover/focus. Change here to restyle both. */
+  --tile-img-filter: grayscale(1) brightness(0.8);
+  --tile-img-filter-hover: none;
+  /* Touch screens have no hover: slightly muted so colour is still visible. */
+  --tile-img-filter-touch: grayscale(0.3);
   /* Old header lattice pattern (80x45 tile) and its fade-out overlay. */
   --bg-lattice: light-dark(
     url("/bg/lattice-light.png"),
