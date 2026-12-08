@@ -48,6 +48,13 @@ const year = new Date().getFullYear();
   .footer-inner p {
     margin: 0;
   }
+  @media (max-width: 33.99rem) {
+    .footer-inner {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+  }
   /* Slightly smaller than the main button in the profile card (~85-90%). */
   .btn-sm {
     padding: calc(var(--space-2xs) * 0.8) calc(var(--space-m) * 0.85);
