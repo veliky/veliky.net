@@ -14,11 +14,11 @@
 
   --color-text: #d4e0d6;
   --color-text-muted: #8aa090;
-  --color-text-dim: #5f7466;
+  --color-text-dim: #738b7b;
 
   --color-accent: #4ade80; /* green */
   --color-accent-bright: #86efac;
-  --color-accent-dim: #2f7d4f;
+  --color-accent-dim: #5a9a6c;
   --color-on-accent: #07120b;
 
   --color-focus: var(--color-accent-bright);
