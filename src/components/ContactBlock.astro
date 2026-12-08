@@ -74,19 +74,6 @@ const githubHref = "https://github.com/veliky";
   </li>
 </ul>
 
-<script>
-  // Build the address from parts so it never appears in the static HTML.
-  const parts = ["eugene", "veliky.net"];
-  document.querySelectorAll("[data-email-trigger]").forEach((el) => {
-    const addr = parts[0] + "@" + parts[1];
-    el.setAttribute("href", "mailto:" + addr);
-    const text = el.querySelector("[data-email-text]");
-    if (text) text.textContent = addr;
-    // The visible text is now the address itself; no separate label needed.
-    el.removeAttribute("aria-label");
-  });
-</script>
-
 <style>
   .contacts {
     list-style: none;

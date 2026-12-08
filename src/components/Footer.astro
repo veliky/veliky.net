@@ -12,14 +12,46 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <p>© {year} {t(locale, "name")}</p>
+    <a class="btn btn-sm" href="#" data-email-trigger>
+      {t(locale, "cta.getInTouch")}
+    </a>
   </div>
 </footer>
+
+<script>
+  // Build the address from parts so it never appears in the static HTML.
+  // Lives in the footer so every page's "Get in touch" buttons get the mailto.
+  const parts = ["eugene", "veliky.net"];
+  document.querySelectorAll("[data-email-trigger]").forEach((el) => {
+    const addr = parts[0] + "@" + parts[1];
+    el.setAttribute("href", "mailto:" + addr);
+    const text = el.querySelector("[data-email-text]");
+    if (text) text.textContent = addr;
+    if (text) el.removeAttribute("aria-label");
+  });
+</script>
 
 <style>
   .site-footer {
     border-top: 1px solid var(--color-border);
     padding-block: var(--space-l);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+  }
+  .footer-inner p {
+    margin: 0;
+  }
+  /* Slightly smaller than the main button in the profile card (~85-90%). */
+  .btn-sm {
+    padding: calc(var(--space-2xs) * 0.8) calc(var(--space-m) * 0.85);
+    font-size: calc(var(--step-0) * 0.88);
+    border-width: 2px;
   }
 </style>

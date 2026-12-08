@@ -4,7 +4,6 @@ import Hero from "./sections/Hero.astro";
 import WhatIDo from "./sections/WhatIDo.astro";
 import ExperiencePreview from "./sections/ExperiencePreview.astro";
 import FeaturedProjects from "./sections/FeaturedProjects.astro";
-import Contacts from "./sections/Contacts.astro";
 import Footer from "./Footer.astro";
 import type { Locale } from "../i18n/config";
 
@@ -21,6 +20,5 @@ const { locale } = Astro.props;
   <WhatIDo locale={locale} />
   <ExperiencePreview locale={locale} />
   <FeaturedProjects locale={locale} />
-  <Contacts locale={locale} />
 </main>
 <Footer locale={locale} />
