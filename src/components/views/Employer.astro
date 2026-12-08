@@ -42,64 +42,65 @@ const facts = [data.role, data.dates, data.location].filter(Boolean);
       </a>
     </p>
     <div class="top">
-      <header class="head">
-        <h1>{data.company}</h1>
-        <p class="facts">
+      <div class="head">
+        <header>
+          <h1>{data.company}</h1>
+          <p class="facts">
+            {
+              facts.map((f, i) => (
+                <>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <span>{f}</span>
+                </>
+              ))
+            }
+          </p>
+          <p class="summary">{data.summary}</p>
           {
-            facts.map((f, i) => (
+            data.stack.length > 0 && (
               <>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                <span>{f}</span>
+                <h2 class="sr-only">{t(locale, "experience.stack")}</h2>
+                <ul class="chips">
+                  {data.stack.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
               </>
-            ))
+            )
           }
-        </p>
-        <p class="summary">{data.summary}</p>
+        </header>
         {
-          data.stack.length > 0 && (
-            <>
-              <h2 class="sr-only">{t(locale, "experience.stack")}</h2>
-              <ul class="chips">
-                {data.stack.map((s) => (
-                  <li>{s}</li>
+          cards.length > 0 && (
+            <section class="block projects">
+              <h2>{t(locale, "experience.projects")}</h2>
+              <ul class="cards-grid">
+                {cards.map(({ data: p, Content: Body }) => (
+                  <li>
+                    <ProjectCard
+                      locale={locale}
+                      title={p.title}
+                      summary={p.summary}
+                      url={p.url}
+                      archived={p.archived}
+                      links={p.links}
+                      image={p.image}
+                      imageFit={p.imageFit}
+                    >
+                      <Body />
+                    </ProjectCard>
+                  </li>
                 ))}
               </ul>
-            </>
+            </section>
           )
         }
-      </header>
+      </div>
 
       <section class="block">
         <h2>{t(locale, "experience.done")}</h2>
         <div class="bullets"><Content /></div>
       </section>
     </div>
-
-    {
-      cards.length > 0 && (
-        <section class="block">
-          <h2>{t(locale, "experience.projects")}</h2>
-          <ul class="cards-grid">
-            {cards.map(({ data: p, Content: Body }) => (
-              <li>
-                <ProjectCard
-                  locale={locale}
-                  title={p.title}
-                  summary={p.summary}
-                  url={p.url}
-                  archived={p.archived}
-                  links={p.links}
-                  image={p.image}
-                  imageFit={p.imageFit}
-                >
-                  <Body />
-                </ProjectCard>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
   </div>
 </Page>
 
@@ -118,7 +119,7 @@ const facts = [data.role, data.dates, data.location].filter(Boolean);
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       align-items: start;
     }
-    .top .block {
+    .top > .block {
       margin-top: 0;
     }
   }
@@ -161,5 +162,14 @@ const facts = [data.role, data.dates, data.location].filter(Boolean);
     left: 0;
     color: var(--color-accent);
     font-family: var(--font-pixel);
+  }
+  /* Projects live in the left column under the description and chips. */
+  .projects .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .projects .cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>
