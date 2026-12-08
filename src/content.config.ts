@@ -11,7 +11,7 @@ export const employerSlugs = [
   "r365",
   "vass",
   "lasth",
-  "humuun",
+  "huumun",
   "smarteka",
   "brlab",
   "ignet",
