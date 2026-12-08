@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../../assets/portrait-accent.png";
-import portraitWhite from "../../assets/portrait-white.png";
 import ContactBlock from "../ContactBlock.astro";
 import Skills from "../Skills.astro";
 import { t } from "../../i18n/ui";
@@ -34,17 +33,6 @@ const { locale } = Astro.props;
             class="portrait portrait-dark"
             src={portrait}
             alt={t(locale, "hero.portraitAlt")}
-            width={516}
-            height={600}
-            format="webp"
-            quality={90}
-            loading="eager"
-          />
-          <Image
-            class="portrait portrait-light"
-            src={portraitWhite}
-            alt=""
-            aria-hidden="true"
             width={516}
             height={600}
             format="webp"
@@ -162,6 +150,8 @@ const { locale } = Astro.props;
     width: 100%;
     aspect-ratio: 258 / 300;
     border-radius: 2px;
+    background: #1e1d29;
+    overflow: hidden;
   }
   .portrait-frame :global(.portrait) {
     position: absolute;
@@ -170,31 +160,9 @@ const { locale } = Astro.props;
     height: 100%;
     object-fit: contain;
   }
-  /* Dark (default): accent glyphs, no panel. Light: white glyphs on the
-     green panel. */
-  .portrait-frame :global(.portrait-light) {
-    display: none;
-  }
-  :global(:root[data-theme="light"]) .portrait-frame {
-    background: var(--color-primary);
-  }
-  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-dark) {
-    display: none;
-  }
-  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-light) {
-    display: block;
-  }
-  @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme])) .portrait-frame {
-      background: var(--color-primary);
-    }
-    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-dark) {
-      display: none;
-    }
-    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-light) {
-      display: block;
-    }
-  }
+  /* Both themes: the dark-theme image (accent glyphs) on a dark backing
+     panel in the dark page colour #1e1d29. Jack prefers it to the green
+     panel in the light theme. */
   /* Short screens (landscape phones, wide laptops): smaller portrait. */
   @media (max-height: 40rem) {
     .portrait-col {
