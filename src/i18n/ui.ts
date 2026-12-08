@@ -123,7 +123,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "section.whatIDo": "Чем занимаюсь",
     "section.experience": "Опыт",
     "section.projects": "Проекты",
-    "cta.getInTouch": "Напишите",
+    "cta.getInTouch": "Написать",
     "contacts.email": "Email",
     "contacts.whatsapp": "WhatsApp",
     "contacts.linkedin": "LinkedIn",
