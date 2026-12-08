@@ -9,9 +9,24 @@ interface Props {
 const { locale } = Astro.props;
 // Skills (grouped). Update here; labels are localized below.
 const automationItems = {
-  en: { telegram: "Telegram bots", whatsapp: "WhatsApp bots" },
-  ru: { telegram: "Боты для Telegram", whatsapp: "Боты для WhatsApp" },
-  es: { telegram: "Bots de Telegram", whatsapp: "Bots de WhatsApp" },
+  en: [
+    "Telegram & WhatsApp bots",
+    "Content automation",
+    "Web scraping",
+    "LLM agents",
+  ],
+  ru: [
+    "Боты Telegram и WhatsApp",
+    "Автоматизация контента",
+    "Парсинг",
+    "LLM-агенты",
+  ],
+  es: [
+    "Bots de Telegram y WhatsApp",
+    "Automatización de contenido",
+    "Web scraping",
+    "Agentes LLM",
+  ],
 } as const;
 const skillGroups = [
   {
@@ -24,7 +39,7 @@ const skillGroups = [
   },
   {
     label: { en: "Automation", ru: "Автоматизация", es: "Automatización" },
-    items: [automationItems[locale].telegram, automationItems[locale].whatsapp],
+    items: automationItems[locale],
   },
 ] as const;
 const skillsLabel = { en: "Skills", ru: "Навыки", es: "Habilidades" }[locale];
