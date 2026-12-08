@@ -1,0 +1,67 @@
+---
+import { render } from "astro:content";
+import ProjectCard from "../ProjectCard.astro";
+import { featuredProjects } from "../../i18n/content";
+import { localizedPath, type Locale } from "../../i18n/config";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const items = await featuredProjects(locale);
+const cards = await Promise.all(
+  items.map(async ({ kind, entry, employer }) => ({
+    data: entry.data,
+    Content: (await render(entry)).Content,
+    badge:
+      kind === "work"
+        ? `${t(locale, "projects.work")} · ${employer?.data.company ?? ""}`
+        : t(locale, "projects.pet"),
+  })),
+);
+---
+
+<section id="projects" class="section">
+  <div class="container">
+    <h2>{t(locale, "projects.featured")}</h2>
+    <ul class="cards-grid featured">
+      {
+        cards.map(({ data, Content, badge }) => (
+          <li>
+            <ProjectCard
+              locale={locale}
+              title={data.title}
+              summary={data.summary}
+              url={data.url}
+              archived={data.archived}
+              links={data.links}
+              image={data.image}
+              imageFit={data.imageFit}
+              badge={badge}
+            >
+              <Content />
+            </ProjectCard>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="after">
+      <a class="link-more" href={localizedPath(locale, "/projects/")}>
+        {t(locale, "projects.allPets")}
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Four short cards in one row on wide screens. */
+  .featured {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .after {
+    margin: var(--space-m) 0 0;
+    text-align: right;
+  }
+</style>

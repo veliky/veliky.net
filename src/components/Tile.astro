@@ -1,0 +1,158 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  href: string;
+  company: string;
+  role: string;
+  dates: string;
+  /** "Read more >>" label. */
+  more: string;
+  cover?: ImageMetadata;
+}
+
+const { href, company, role, dates, more, cover } = Astro.props;
+---
+
+{
+  /* Employer tile in the old site's style: a grayscale screenshot that gets
+     its color back on hover, with a green caption that slides up to show the
+     role, the years and "Read more >>". */
+}
+<a class="tile" href={href}>
+  {
+    cover ? (
+      <Image
+        src={cover}
+        alt=""
+        widths={[360, 720]}
+        sizes="(min-width: 75rem) 270px, (min-width: 48rem) 45vw, 100vw"
+        class="tile-img"
+      />
+    ) : (
+      <span class="tile-name" aria-hidden="true">
+        {company}
+      </span>
+    )
+  }
+  <span class="caption">
+    <span class="company">{company}</span>
+    <span class="details">
+      <span class="details-inner">
+        <span class="role">{role}</span>
+        <span class="dates">{dates}</span>
+        <span class="more">{more}</span>
+      </span>
+    </span>
+  </span>
+</a>
+
+<style>
+  .tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-bg-raised);
+    box-shadow: var(--shadow-card);
+    color: var(--color-on-primary);
+    text-decoration: none;
+  }
+  .tile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    filter: grayscale(1) brightness(0.8);
+    transition:
+      filter 300ms ease,
+      transform 400ms ease;
+  }
+  /* No screenshot: the company name on a pixel-dither pattern. */
+  .tile-name {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: var(--space-s) var(--space-s) var(--space-xl);
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0 6px,
+      color-mix(in srgb, var(--color-accent) 10%, transparent) 6px 7px
+    );
+    color: var(--color-accent);
+    font-family: var(--font-pixel);
+    font-size: var(--step-2);
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--space-2xs) var(--space-xs);
+    background: linear-gradient(
+      to top,
+      var(--color-primary) 70%,
+      color-mix(in srgb, var(--color-primary) 88%, transparent)
+    );
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+  .company {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: var(--step-0);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  /* Collapsed to zero height; slides open on hover/focus. */
+  .details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 250ms ease;
+  }
+  .details-inner {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .dates {
+    opacity: 0.85;
+  }
+  .more {
+    align-self: flex-end;
+    margin-top: var(--space-3xs);
+    padding: 0 var(--space-2xs);
+    background: var(--color-primary-deep);
+    font-family: var(--font-pixel);
+  }
+
+  .tile:hover .tile-img,
+  .tile:focus-visible .tile-img {
+    filter: none;
+    transform: scale(1.03);
+  }
+  .tile:hover .details,
+  .tile:focus-visible .details {
+    grid-template-rows: 1fr;
+  }
+  .tile:focus-visible {
+    outline-offset: 3px;
+  }
+  @media (max-width: 40rem) {
+    .tile {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  /* Touch screens have no hover: show everything. */
+  @media (hover: none) {
+    .details {
+      grid-template-rows: 1fr;
+    }
+    .tile-img {
+      filter: grayscale(0.3);
+    }
+  }
+</style>

@@ -1,0 +1,151 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Page from "./Page.astro";
+import ProjectCard from "../ProjectCard.astro";
+import { byLocale } from "../../i18n/content";
+import { localizedPath, type Locale } from "../../i18n/config";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<"experience">;
+}
+
+const { locale, entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const projects = (await byLocale("work", locale)).filter(
+  (w) => w.data.employer === data.key,
+);
+const cards = await Promise.all(
+  projects.map(async (p) => ({
+    data: p.data,
+    Content: (await render(p)).Content,
+  })),
+);
+const facts = [data.role, data.dates, data.location].filter(Boolean);
+---
+
+<Page
+  locale={locale}
+  page={`/experience/${data.key}/`}
+  title={t(locale, "page.employer.title", {
+    company: data.company,
+    role: data.role,
+  })}
+  description={data.summary}
+>
+  <div class="container">
+    <p class="back">
+      <a class="link-more" href={localizedPath(locale, "/experience/")}>
+        {t(locale, "experience.back")}
+      </a>
+    </p>
+    <header class="head">
+      <h1>{data.company}</h1>
+      <p class="facts">
+        {
+          facts.map((f, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <span>{f}</span>
+            </>
+          ))
+        }
+      </p>
+      <p class="summary">{data.summary}</p>
+      {
+        data.stack.length > 0 && (
+          <>
+            <h2 class="sr-only">{t(locale, "experience.stack")}</h2>
+            <ul class="chips">
+              {data.stack.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </header>
+
+    <section class="block">
+      <h2>{t(locale, "experience.done")}</h2>
+      <div class="bullets"><Content /></div>
+    </section>
+
+    {
+      cards.length > 0 && (
+        <section class="block">
+          <h2>{t(locale, "experience.projects")}</h2>
+          <ul class="cards-grid">
+            {cards.map(({ data: p, Content: Body }) => (
+              <li>
+                <ProjectCard
+                  locale={locale}
+                  title={p.title}
+                  summary={p.summary}
+                  url={p.url}
+                  archived={p.archived}
+                  links={p.links}
+                  image={p.image}
+                  imageFit={p.imageFit}
+                >
+                  <Body />
+                </ProjectCard>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Page>
+
+<style>
+  .back {
+    margin: 0 0 var(--space-l);
+  }
+  .head {
+    margin-bottom: var(--space-xl);
+  }
+  h1 {
+    margin: 0 0 var(--space-xs);
+  }
+  .facts {
+    margin: 0 0 var(--space-s);
+    color: var(--color-gold);
+  }
+  .summary {
+    max-width: 65ch;
+    margin: 0 0 var(--space-m);
+  }
+  .block + .block {
+    margin-top: var(--space-xl);
+  }
+  .block h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+  .bullets {
+    max-width: 75ch;
+  }
+  .bullets :global(ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bullets :global(li) {
+    position: relative;
+    padding-left: 1.5em;
+  }
+  .bullets :global(li + li) {
+    margin-top: var(--space-xs);
+  }
+  .bullets :global(li)::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-family: var(--font-pixel);
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import portrait from "../../assets/portrait.png";
+import ContactBlock from "../ContactBlock.astro";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../i18n/config";
 
@@ -17,20 +18,41 @@ const { locale } = Astro.props;
 const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
 ---
 
+{
+  /* Profile card from the old site: portrait on the left; title, the name
+     on a green badge, location, a short about and contacts on the right. */
+}
 <section id="hero" class="hero">
-  <div class="container hero-inner">
-    <div
-      class="portrait"
-      role="img"
-      aria-label={t(locale, "hero.portraitAlt")}
-      style={`--portrait: url("${mask.src}")`}
-    >
-    </div>
-    <div class="intro">
-      <h1>{t(locale, "name")}</h1>
-      <p class="subtitle">{t(locale, "hero.subtitle")}</p>
-      <p class="location">{t(locale, "hero.location")}</p>
-      <p class="availability">{t(locale, "hero.availability")}</p>
+  <div class="container">
+    <div class="card">
+      <div
+        class="portrait"
+        role="img"
+        aria-label={t(locale, "hero.portraitAlt")}
+        style={`--portrait: url("${mask.src}")`}
+      >
+      </div>
+      <div class="intro">
+        <p class="subtitle">{t(locale, "hero.subtitle")}</p>
+        <h1><span>{t(locale, "name")}</span></h1>
+        <p class="location">
+          <svg
+            viewBox="0 0 8 10"
+            width="11"
+            height="14"
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-4h1v-1h1zM3 3v2h2v-2z"
+              fill="currentColor"></path>
+          </svg>
+          {t(locale, "hero.location")}
+        </p>
+        <p class="about">{t(locale, "hero.about")}</p>
+        <p class="availability">{t(locale, "hero.availability")}</p>
+        <ContactBlock locale={locale} />
+      </div>
     </div>
   </div>
 </section>
@@ -39,19 +61,24 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
   .hero {
     padding-block: var(--space-xl);
   }
-  .hero-inner {
+  .card {
     display: grid;
-    gap: var(--space-l);
-    align-items: center;
+    gap: var(--space-m) var(--space-l);
+    max-width: 58rem;
+    margin-inline: auto;
+    padding: var(--space-m);
+    background: var(--color-bg-raised);
+    box-shadow: var(--shadow-card);
   }
   @media (min-width: 48rem) {
-    .hero-inner {
+    .card {
       grid-template-columns: auto 1fr;
-      gap: var(--space-xl);
+      align-items: start;
+      padding: var(--space-l);
     }
   }
   .portrait {
-    width: min(258px, 70vw);
+    width: min(220px, 60vw);
     aspect-ratio: 258 / 300;
     background-color: var(--color-accent);
     -webkit-mask: var(--portrait) center / contain no-repeat;
@@ -62,19 +89,41 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
       display: none;
     }
   }
-  h1 {
-    margin: 0 0 var(--space-2xs);
-  }
   .subtitle {
+    margin: 0 0 var(--space-2xs);
+    color: var(--color-heading);
+    font-family: var(--font-pixel);
     font-size: var(--step-1);
-    margin: 0 0 var(--space-3xs);
+    letter-spacing: 0.03em;
+  }
+  h1 {
+    margin: 0 0 var(--space-s);
+    line-height: 1;
+    text-shadow: none;
+  }
+  /* The name sits on a green badge. */
+  h1 span {
+    display: inline;
+    padding: 0.08em 0.25em 0;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .location {
-    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
     margin: 0 0 var(--space-s);
+    color: var(--color-accent);
+  }
+  .about {
+    margin: 0 0 var(--space-s);
+    max-width: 60ch;
   }
   .availability {
-    color: var(--color-accent-bright);
-    margin: 0;
+    margin: 0 0 var(--space-m);
+    color: var(--color-gold);
+    font-size: var(--step--1);
   }
 </style>

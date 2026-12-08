@@ -72,7 +72,7 @@ const rendered = await Promise.all(
       </dl>
     </div>
     <p class="cta">
-      <a href="#contacts">{t(locale, "cta.getInTouch")}</a>
+      <a class="btn" href="#contacts">{t(locale, "cta.getInTouch")}</a>
     </p>
   </div>
 </section>
@@ -87,31 +87,25 @@ const rendered = await Promise.all(
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   }
   .services li {
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
+    border-top: 3px solid var(--color-primary);
+    background: var(--color-bg-raised);
+    box-shadow: var(--shadow-card);
     padding: var(--space-m);
   }
-  h3 {
+  .services h3 {
     margin: 0 0 var(--space-2xs);
-    color: var(--color-accent-bright);
+    color: var(--color-heading);
+    font-family: var(--font-pixel);
+    font-size: var(--step-1);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+  .services :global(p) {
+    margin: 0;
   }
   .cta {
     margin: 0;
   }
-  .cta a {
-    display: inline-block;
-    border: 1px solid var(--color-accent-dim);
-    padding: var(--space-2xs) var(--space-m);
-    text-decoration: none;
-    transition:
-      border-color 150ms ease,
-      background-color 150ms ease;
-  }
-  .cta a:hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface);
-  }
-
   .skills {
     margin: 0 0 var(--space-l);
   }
@@ -149,6 +143,7 @@ const rendered = await Promise.all(
   }
   .skills li {
     border: 1px solid var(--color-border);
+    background: var(--color-bg-raised);
     padding: 0 var(--space-2xs);
   }
 </style>

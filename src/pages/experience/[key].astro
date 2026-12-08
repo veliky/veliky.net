@@ -1,0 +1,16 @@
+---
+import Employer from "../../components/views/Employer.astro";
+import { byLocale } from "../../i18n/content";
+
+export async function getStaticPaths() {
+  const entries = await byLocale("experience", "en");
+  return entries.map((entry) => ({
+    params: { key: entry.data.key },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Employer locale="en" entry={entry} />

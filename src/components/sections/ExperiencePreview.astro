@@ -1,0 +1,59 @@
+---
+import Tile from "../Tile.astro";
+import { byLocale, employerPath } from "../../i18n/content";
+import { localizedPath, type Locale } from "../../i18n/config";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// Newest four employers; the rest are on /experience/.
+const entries = (await byLocale("experience", locale)).slice(0, 4);
+---
+
+<section id="experience" class="section">
+  <div class="container">
+    <h2>{t(locale, "section.experience")}</h2>
+    <p class="intro">{t(locale, "experience.intro")}</p>
+  </div>
+  <div class="band">
+    <ul class="container tiles">
+      {
+        entries.map(({ data }) => (
+          <li>
+            <Tile
+              href={employerPath(locale, data.key)}
+              company={data.company}
+              role={data.role}
+              dates={data.dates}
+              more={t(locale, "experience.readMore")}
+              cover={data.cover}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="container after">
+    <a class="link-more" href={localizedPath(locale, "/experience/")}>
+      {t(locale, "experience.all")}
+    </a>
+  </div>
+</section>
+
+<style>
+  h2 {
+    margin-bottom: var(--space-2xs);
+  }
+  .intro {
+    margin: 0 0 var(--space-l);
+    color: var(--color-accent-bright);
+    text-shadow: var(--glow);
+  }
+  .after {
+    margin-top: var(--space-m);
+    text-align: right;
+  }
+</style>

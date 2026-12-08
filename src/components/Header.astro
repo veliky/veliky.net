@@ -6,17 +6,33 @@ import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
   locale: Locale;
+  /** Locale-agnostic path of the current page, e.g. '/' or '/experience/'. */
+  page?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, page = "/" } = Astro.props;
+const home = localizedPath(locale);
 
-// Anchor navigation by section (SPEC §5/§6).
+// Home sections are anchors; experience and pet projects are pages.
 const navItems = [
-  { id: "what-i-do", key: "nav.whatIDo" },
-  { id: "experience", key: "nav.experience" },
-  { id: "projects", key: "nav.projects" },
-  { id: "contacts", key: "nav.contacts" },
+  { href: `${home}#what-i-do`, key: "nav.whatIDo" },
+  {
+    href: localizedPath(locale, "/experience/"),
+    key: "nav.experience",
+    section: "/experience/",
+  },
+  {
+    href: localizedPath(locale, "/projects/"),
+    key: "nav.projects",
+    section: "/projects/",
+  },
+  { href: `${home}#contacts`, key: "nav.contacts" },
 ] as const;
+
+function current(section: string | undefined) {
+  if (!section || !page.startsWith(section)) return undefined;
+  return page === section ? "page" : "true";
+}
 ---
 
 <header class="site-header">
@@ -54,14 +70,19 @@ const navItems = [
           {
             navItems.map((i) => (
               <li>
-                <a href={`#${i.id}`}>{t(locale, i.key)}</a>
+                <a
+                  href={i.href}
+                  aria-current={current("section" in i ? i.section : undefined)}
+                >
+                  {t(locale, i.key)}
+                </a>
               </li>
             ))
           }
         </ul>
       </nav>
       <div class="tools">
-        <LangSwitcher current={locale} />
+        <LangSwitcher current={locale} page={page} />
         <ThemeToggle locale={locale} />
       </div>
     </div>
@@ -101,7 +122,8 @@ const navItems = [
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: var(--color-bg);
+    background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--color-border);
   }
   .header-inner {
@@ -159,6 +181,13 @@ const navItems = [
   nav a:hover {
     color: var(--color-accent);
     text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  nav a[aria-current] {
+    color: var(--color-heading);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
   }
   .tools {

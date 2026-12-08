@@ -1,0 +1,55 @@
+---
+import Page from "./Page.astro";
+import Tile from "../Tile.astro";
+import { byLocale, employerPath } from "../../i18n/content";
+import type { Locale } from "../../i18n/config";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const entries = await byLocale("experience", locale);
+---
+
+<Page
+  locale={locale}
+  page="/experience/"
+  title={t(locale, "page.experience.title")}
+  description={t(locale, "page.experience.description")}
+>
+  <div class="container">
+    <h1>{t(locale, "section.experience")}</h1>
+    <p class="intro">{t(locale, "experience.intro")}</p>
+  </div>
+  <div class="band">
+    <ul class="container tiles">
+      {
+        entries.map(({ data }) => (
+          <li>
+            <Tile
+              href={employerPath(locale, data.key)}
+              company={data.company}
+              role={data.role}
+              dates={data.dates}
+              more={t(locale, "experience.readMore")}
+              cover={data.cover}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>
+
+<style>
+  h1 {
+    margin: 0 0 var(--space-2xs);
+  }
+  .intro {
+    margin: 0 0 var(--space-l);
+    color: var(--color-accent-bright);
+    text-shadow: var(--glow);
+  }
+</style>

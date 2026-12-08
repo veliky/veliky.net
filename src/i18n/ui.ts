@@ -55,7 +55,7 @@ export const ui: Record<Locale, Record<string, string>> = {
       "Open to full-time roles, contracts and freelance projects",
     "nav.whatIDo": "What I do",
     "nav.experience": "Experience",
-    "nav.projects": "Projects",
+    "nav.projects": "Pet projects",
     "nav.contacts": "Contacts",
     "section.whatIDo": "What I do",
     "section.experience": "Experience",
@@ -67,6 +67,34 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.linkedin": "LinkedIn",
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Hi Eugene, I'm writing from veliky.net — ",
+    "hero.about":
+      "About 10 years building web products end to end: React/TypeScript and Vue/Nuxt on the front, PHP and Supabase on the back. In the last six months I shipped two apps and built Telegram and WhatsApp automations.",
+    "experience.intro": "Making websites since 2008.",
+    "experience.readMore": "Read more >>",
+    "experience.all": "All experience >>",
+    "experience.back": "<< All experience",
+    "experience.done": "What I did",
+    "experience.stack": "Stack",
+    "experience.projects": "Projects",
+    "projects.featured": "Featured projects",
+    "projects.allPets": "All pet projects >>",
+    "projects.petTitle": "Pet projects",
+    "projects.petIntro":
+      "Things I built for myself, outside of work. Projects done for employers are on the experience pages.",
+    "projects.archived": "Archived copy",
+    "projects.archivedTitle":
+      "Snapshot on web.archive.org: the site is no longer online",
+    "projects.screenshot": "Screenshot of {title}",
+    "projects.work": "Work",
+    "projects.pet": "Pet project",
+    "page.experience.title":
+      "Experience — Eugene Veliky, Senior Full-Stack Engineer",
+    "page.experience.description":
+      "Where Eugene Veliky has worked since 2015: companies, roles, stacks and the projects built there.",
+    "page.employer.title": "{company}: {role} — Eugene Veliky",
+    "page.projects.title": "Pet projects — Eugene Veliky",
+    "page.projects.description":
+      "Personal projects by Eugene Veliky: a 24/7 online radio, a Spanish verb trainer, a Chrome extension, a WordPress plugin and early websites.",
   },
   ru: {
     name: "Евгений Великий",
@@ -85,7 +113,7 @@ export const ui: Record<Locale, Record<string, string>> = {
       "Открыт к работе в штате, контрактам и фриланс-проектам",
     "nav.whatIDo": "Чем занимаюсь",
     "nav.experience": "Опыт",
-    "nav.projects": "Проекты",
+    "nav.projects": "Пет-проекты",
     "nav.contacts": "Контакты",
     "section.whatIDo": "Чем занимаюсь",
     "section.experience": "Опыт",
@@ -97,6 +125,34 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.linkedin": "LinkedIn",
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Привет, Eugene! Пишу с veliky.net — ",
+    "hero.about":
+      "Около 10 лет делаю веб-продукты целиком: фронтенд на React/TypeScript и Vue/Nuxt, бэкенд на PHP и Supabase. За последние полгода выпустил два приложения и сделал автоматизации для Telegram и WhatsApp.",
+    "experience.intro": "Делаю сайты с 2008 года.",
+    "experience.readMore": "Подробнее >>",
+    "experience.all": "Весь опыт >>",
+    "experience.back": "<< Весь опыт",
+    "experience.done": "Что делал",
+    "experience.stack": "Стек",
+    "experience.projects": "Проекты",
+    "projects.featured": "Избранные проекты",
+    "projects.allPets": "Все пет-проекты >>",
+    "projects.petTitle": "Пет-проекты",
+    "projects.petIntro":
+      "То, что я делал для себя, вне работы. Проекты для работодателей — на страницах опыта.",
+    "projects.archived": "Архивная копия",
+    "projects.archivedTitle":
+      "Снимок на web.archive.org: сайт больше не работает",
+    "projects.screenshot": "Скриншот: {title}",
+    "projects.work": "Работа",
+    "projects.pet": "Пет-проект",
+    "page.experience.title":
+      "Опыт — Евгений Великий, Senior Full-Stack разработчик",
+    "page.experience.description":
+      "Где работал Евгений Великий с 2015 года: компании, роли, стек и проекты.",
+    "page.employer.title": "{company}: {role} — Евгений Великий",
+    "page.projects.title": "Пет-проекты — Евгений Великий",
+    "page.projects.description":
+      "Личные проекты Евгения Великого: онлайн-радио 24/7, тренажёр испанских глаголов, расширение для Chrome, плагин для WordPress и первые сайты.",
   },
   es: {
     name: "Eugenio Veliky",
@@ -115,7 +171,7 @@ export const ui: Record<Locale, Record<string, string>> = {
       "Disponible para puestos full-time, contratos y proyectos freelance",
     "nav.whatIDo": "Qué hago",
     "nav.experience": "Experiencia",
-    "nav.projects": "Proyectos",
+    "nav.projects": "Proyectos personales",
     "nav.contacts": "Contacto",
     "section.whatIDo": "Qué hago",
     "section.experience": "Experiencia",
@@ -127,9 +183,43 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.linkedin": "LinkedIn",
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Hola Eugene, te escribo desde veliky.net — ",
+    "hero.about":
+      "Unos 10 años creando productos web de principio a fin: React/TypeScript y Vue/Nuxt en el frontend, PHP y Supabase en el backend. En los últimos seis meses he lanzado dos aplicaciones y he creado automatizaciones para Telegram y WhatsApp.",
+    "experience.intro": "Hago sitios web desde 2008.",
+    "experience.readMore": "Leer más >>",
+    "experience.all": "Toda la experiencia >>",
+    "experience.back": "<< Toda la experiencia",
+    "experience.done": "Qué hice",
+    "experience.stack": "Stack",
+    "experience.projects": "Proyectos",
+    "projects.featured": "Proyectos destacados",
+    "projects.allPets": "Todos los proyectos personales >>",
+    "projects.petTitle": "Proyectos personales",
+    "projects.petIntro":
+      "Lo que he hecho para mí, fuera del trabajo. Los proyectos hechos para empresas están en las páginas de experiencia.",
+    "projects.archived": "Copia archivada",
+    "projects.archivedTitle":
+      "Captura en web.archive.org: el sitio ya no está en línea",
+    "projects.screenshot": "Captura de {title}",
+    "projects.work": "Trabajo",
+    "projects.pet": "Proyecto personal",
+    "page.experience.title":
+      "Experiencia — Eugenio Veliky, Senior Full-Stack Engineer",
+    "page.experience.description":
+      "Dónde ha trabajado Eugenio Veliky desde 2015: empresas, puestos, stack y los proyectos que hizo allí.",
+    "page.employer.title": "{company}: {role} — Eugenio Veliky",
+    "page.projects.title": "Proyectos personales — Eugenio Veliky",
+    "page.projects.description":
+      "Proyectos personales de Eugenio Veliky: una radio online 24/7, un entrenador de verbos en español, una extensión de Chrome, un plugin de WordPress y sus primeras webs.",
   },
 };
 
-export function t(locale: Locale, key: string): string {
-  return ui[locale][key] ?? key;
+/** UI string; `{name}` placeholders are filled from `vars`. */
+export function t(
+  locale: Locale,
+  key: string,
+  vars: Record<string, string> = {},
+): string {
+  const s = ui[locale][key] ?? key;
+  return s.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
 }

@@ -1,0 +1,73 @@
+---
+import { render } from "astro:content";
+import Page from "./Page.astro";
+import ProjectCard from "../ProjectCard.astro";
+import { byLocale } from "../../i18n/content";
+import { localizedPath, type Locale } from "../../i18n/config";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const cards = await Promise.all(
+  (await byLocale("projects", locale)).map(async (p) => ({
+    data: p.data,
+    Content: (await render(p)).Content,
+  })),
+);
+const intro = t(locale, "projects.petIntro");
+---
+
+<Page
+  locale={locale}
+  page="/projects/"
+  title={t(locale, "page.projects.title")}
+  description={t(locale, "page.projects.description")}
+>
+  <div class="container">
+    <h1>{t(locale, "projects.petTitle")}</h1>
+    <p class="intro">{intro}</p>
+    <p class="to-work">
+      <a class="link-more" href={localizedPath(locale, "/experience/")}>
+        {t(locale, "experience.all")}
+      </a>
+    </p>
+    <ul class="cards-grid">
+      {
+        cards.map(({ data, Content }) => (
+          <li>
+            <ProjectCard
+              locale={locale}
+              title={data.title}
+              summary={data.summary}
+              url={data.url}
+              archived={data.archived}
+              links={data.links}
+              image={data.image}
+              imageFit={data.imageFit}
+              level={2}
+            >
+              <Content />
+            </ProjectCard>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>
+
+<style>
+  h1 {
+    margin: 0 0 var(--space-s);
+  }
+  .intro {
+    max-width: 65ch;
+    margin: 0 0 var(--space-s);
+    color: var(--color-text-muted);
+  }
+  .to-work {
+    margin: 0 0 var(--space-l);
+  }
+</style>
