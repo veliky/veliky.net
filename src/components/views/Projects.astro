@@ -2,8 +2,8 @@
 import { render } from "astro:content";
 import Page from "./Page.astro";
 import ProjectCard from "../ProjectCard.astro";
-import { byLocale } from "../../i18n/content";
-import { localizedPath, type Locale } from "../../i18n/config";
+import { byLocale, employerPath } from "../../i18n/content";
+import { type Locale } from "../../i18n/config";
 import { t } from "../../i18n/ui";
 
 interface Props {
@@ -11,13 +11,31 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const cards = await Promise.all(
-  (await byLocale("projects", locale)).map(async (p) => ({
-    data: p.data,
-    Content: (await render(p)).Content,
-  })),
-);
-const intro = t(locale, "projects.petIntro");
+
+// One content source: work projects live in `work/` (shown here and on the
+// employer pages), pet projects in `projects/`.
+const [employers, work, pets] = await Promise.all([
+  byLocale("experience", locale),
+  byLocale("work", locale),
+  byLocale("projects", locale),
+]);
+
+async function toCard(entry: (typeof work)[number] | (typeof pets)[number]) {
+  return { data: entry.data, Content: (await render(entry)).Content };
+}
+
+// Employers are already ordered newest first (`order`).
+const workGroups = (
+  await Promise.all(
+    employers.map(async (employer) => ({
+      employer: employer.data,
+      cards: await Promise.all(
+        work.filter((w) => w.data.employer === employer.data.key).map(toCard),
+      ),
+    })),
+  )
+).filter((g) => g.cards.length > 0);
+const petCards = await Promise.all(pets.map(toCard));
 ---
 
 <Page
@@ -27,34 +45,74 @@ const intro = t(locale, "projects.petIntro");
   description={t(locale, "page.projects.description")}
 >
   <div class="container">
-    <h1>{t(locale, "projects.petTitle")}</h1>
-    <p class="intro">{intro}</p>
-    <p class="to-work">
-      <a class="link-more" href={localizedPath(locale, "/experience/")}>
-        {t(locale, "experience.all")}
-      </a>
-    </p>
-    <ul class="cards-grid">
+    <h1>{t(locale, "projects.title")}</h1>
+    <p class="intro">{t(locale, "projects.intro")}</p>
+    <ul class="jump">
+      <li><a href="#work">{t(locale, "projects.workTitle")}</a></li>
+      <li><a href="#pet">{t(locale, "projects.petTitle")}</a></li>
+    </ul>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">{t(locale, "projects.workTitle")}</h2>
+      <p class="intro">{t(locale, "projects.workIntro")}</p>
       {
-        cards.map(({ data, Content }) => (
-          <li>
-            <ProjectCard
-              locale={locale}
-              title={data.title}
-              summary={data.summary}
-              url={data.url}
-              archived={data.archived}
-              links={data.links}
-              image={data.image}
-              imageFit={data.imageFit}
-              level={2}
-            >
-              <Content />
-            </ProjectCard>
-          </li>
+        workGroups.map(({ employer, cards }) => (
+          <div class="group">
+            <h3 class="employer">
+              <a href={employerPath(locale, employer.key)}>
+                {employer.company}
+              </a>
+              <span class="dates">{employer.dates}</span>
+            </h3>
+            <ul class="cards-grid">
+              {cards.map(({ data, Content }) => (
+                <li>
+                  <ProjectCard
+                    locale={locale}
+                    title={data.title}
+                    summary={data.summary}
+                    url={data.url}
+                    archived={data.archived}
+                    links={data.links}
+                    image={data.image}
+                    imageFit={data.imageFit}
+                    level={3}
+                  >
+                    <Content />
+                  </ProjectCard>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))
       }
-    </ul>
+    </section>
+
+    <section id="pet" aria-labelledby="pet-title">
+      <h2 id="pet-title">{t(locale, "projects.petTitle")}</h2>
+      <p class="intro">{t(locale, "projects.petIntro")}</p>
+      <ul class="cards-grid">
+        {
+          petCards.map(({ data, Content }) => (
+            <li>
+              <ProjectCard
+                locale={locale}
+                title={data.title}
+                summary={data.summary}
+                url={data.url}
+                archived={data.archived}
+                links={data.links}
+                image={data.image}
+                imageFit={data.imageFit}
+                level={3}
+              >
+                <Content />
+              </ProjectCard>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </Page>
 
@@ -62,12 +120,38 @@ const intro = t(locale, "projects.petIntro");
   h1 {
     margin: 0 0 var(--space-s);
   }
+  h2 {
+    margin: var(--space-l) 0 var(--space-xs);
+  }
   .intro {
-    max-width: 65ch;
+    max-width: 70ch;
     margin: 0 0 var(--space-s);
     color: var(--color-text-muted);
   }
-  .to-work {
-    margin: 0 0 var(--space-l);
+  .jump {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-s);
+  }
+  .group {
+    margin-top: var(--space-m);
+  }
+  .employer {
+    margin: 0 0 var(--space-xs);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-s);
+    font-size: var(--step-1);
+  }
+  .dates {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-transform: none;
+    text-shadow: none;
   }
 </style>

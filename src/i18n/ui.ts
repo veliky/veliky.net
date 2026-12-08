@@ -55,7 +55,7 @@ export const ui: Record<Locale, Record<string, string>> = {
       "Open to full-time roles, contracts and freelance projects",
     "nav.whatIDo": "What I do",
     "nav.experience": "Experience",
-    "nav.projects": "Pet projects",
+    "nav.projects": "Projects",
     "nav.contacts": "Contacts",
     "section.whatIDo": "What I do",
     "section.experience": "Experience",
@@ -77,10 +77,16 @@ export const ui: Record<Locale, Record<string, string>> = {
     "experience.stack": "Stack",
     "experience.projects": "Projects",
     "projects.featured": "Featured projects",
-    "projects.allPets": "All pet projects >>",
+    "projects.allPets": "All projects >>",
+    "projects.title": "Projects",
+    "projects.intro":
+      "Everything I have built: projects for employers and clients, and my own pet projects.",
+    "projects.workTitle": "Work projects",
+    "projects.workIntro":
+      "Built as part of a job, grouped by employer (newest first). Each heading leads to the employer page.",
+    "projects.employerPage": "Employer page >>",
     "projects.petTitle": "Pet projects",
-    "projects.petIntro":
-      "Things I built for myself, outside of work. Projects done for employers are on the experience pages.",
+    "projects.petIntro": "Things I built for myself, outside of work.",
     "projects.archived": "Archived copy",
     "projects.archivedTitle":
       "Snapshot on web.archive.org: the site is no longer online",
@@ -92,9 +98,9 @@ export const ui: Record<Locale, Record<string, string>> = {
     "page.experience.description":
       "Where Eugene Veliky has worked since 2015: companies, roles, stacks and the projects built there.",
     "page.employer.title": "{company}: {role} — Eugene Veliky",
-    "page.projects.title": "Pet projects — Eugene Veliky",
+    "page.projects.title": "Projects — Eugene Veliky",
     "page.projects.description":
-      "Personal projects by Eugene Veliky: a 24/7 online radio, a Spanish verb trainer, a Chrome extension, a WordPress plugin and early websites.",
+      "Projects by Eugene Veliky: web apps and sites built for employers and clients, plus pet projects such as a 24/7 online radio, a Spanish verb trainer and a Chrome extension.",
   },
   ru: {
     name: "Евгений Великий",
@@ -113,7 +119,7 @@ export const ui: Record<Locale, Record<string, string>> = {
       "Открыт к работе в штате, контрактам и фриланс-проектам",
     "nav.whatIDo": "Чем занимаюсь",
     "nav.experience": "Опыт",
-    "nav.projects": "Пет-проекты",
+    "nav.projects": "Проекты",
     "nav.contacts": "Контакты",
     "section.whatIDo": "Чем занимаюсь",
     "section.experience": "Опыт",
@@ -135,10 +141,16 @@ export const ui: Record<Locale, Record<string, string>> = {
     "experience.stack": "Стек",
     "experience.projects": "Проекты",
     "projects.featured": "Избранные проекты",
-    "projects.allPets": "Все пет-проекты >>",
+    "projects.allPets": "Все проекты >>",
+    "projects.title": "Проекты",
+    "projects.intro":
+      "Всё, что я сделал: проекты для работодателей и клиентов и мои собственные пет-проекты.",
+    "projects.workTitle": "Рабочие проекты",
+    "projects.workIntro":
+      "Сделаны в рамках работы, сгруппированы по работодателям (сначала новые). Заголовок ведёт на страницу места работы.",
+    "projects.employerPage": "Страница работодателя >>",
     "projects.petTitle": "Пет-проекты",
-    "projects.petIntro":
-      "То, что я делал для себя, вне работы. Проекты для работодателей — на страницах опыта.",
+    "projects.petIntro": "То, что я делал для себя, вне работы.",
     "projects.archived": "Архивная копия",
     "projects.archivedTitle":
       "Снимок на web.archive.org: сайт больше не работает",
@@ -150,9 +162,9 @@ export const ui: Record<Locale, Record<string, string>> = {
     "page.experience.description":
       "Где работал Евгений Великий с 2015 года: компании, роли, стек и проекты.",
     "page.employer.title": "{company}: {role} — Евгений Великий",
-    "page.projects.title": "Пет-проекты — Евгений Великий",
+    "page.projects.title": "Проекты — Евгений Великий",
     "page.projects.description":
-      "Личные проекты Евгения Великого: онлайн-радио 24/7, тренажёр испанских глаголов, расширение для Chrome, плагин для WordPress и первые сайты.",
+      "Проекты Евгения Великого: веб-приложения и сайты для работодателей и клиентов, а также пет-проекты: онлайн-радио 24/7, тренажёр испанских глаголов, расширение для Chrome.",
   },
   es: {
     name: "Eugenio Veliky",
@@ -171,7 +183,7 @@ export const ui: Record<Locale, Record<string, string>> = {
       "Disponible para puestos full-time, contratos y proyectos freelance",
     "nav.whatIDo": "Qué hago",
     "nav.experience": "Experiencia",
-    "nav.projects": "Proyectos personales",
+    "nav.projects": "Proyectos",
     "nav.contacts": "Contacto",
     "section.whatIDo": "Qué hago",
     "section.experience": "Experiencia",
@@ -193,10 +205,16 @@ export const ui: Record<Locale, Record<string, string>> = {
     "experience.stack": "Stack",
     "experience.projects": "Proyectos",
     "projects.featured": "Proyectos destacados",
-    "projects.allPets": "Todos los proyectos personales >>",
+    "projects.allPets": "Todos los proyectos >>",
+    "projects.title": "Proyectos",
+    "projects.intro":
+      "Todo lo que he construido: proyectos para empleadores y clientes, y mis proyectos personales.",
+    "projects.workTitle": "Proyectos de trabajo",
+    "projects.workIntro":
+      "Hechos como parte de un empleo, agrupados por empresa (los más recientes primero). Cada encabezado lleva a la página de la empresa.",
+    "projects.employerPage": "Página de la empresa >>",
     "projects.petTitle": "Proyectos personales",
-    "projects.petIntro":
-      "Lo que he hecho para mí, fuera del trabajo. Los proyectos hechos para empresas están en las páginas de experiencia.",
+    "projects.petIntro": "Lo que he hecho para mí, fuera del trabajo.",
     "projects.archived": "Copia archivada",
     "projects.archivedTitle":
       "Captura en web.archive.org: el sitio ya no está en línea",
@@ -208,9 +226,9 @@ export const ui: Record<Locale, Record<string, string>> = {
     "page.experience.description":
       "Dónde ha trabajado Eugenio Veliky desde 2015: empresas, puestos, stack y los proyectos que hizo allí.",
     "page.employer.title": "{company}: {role} — Eugenio Veliky",
-    "page.projects.title": "Proyectos personales — Eugenio Veliky",
+    "page.projects.title": "Proyectos — Eugenio Veliky",
     "page.projects.description":
-      "Proyectos personales de Eugenio Veliky: una radio online 24/7, un entrenador de verbos en español, una extensión de Chrome, un plugin de WordPress y sus primeras webs.",
+      "Proyectos de Eugenio Veliky: aplicaciones y webs hechas para empleadores y clientes, y proyectos personales como una radio online 24/7, un entrenador de verbos en español y una extensión de Chrome.",
   },
 };
 
