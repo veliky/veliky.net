@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../../assets/portrait-accent.png";
+import portraitWhite from "../../assets/portrait-white.png";
 import ContactBlock from "../ContactBlock.astro";
 import Skills from "../Skills.astro";
 import { t } from "../../i18n/ui";
@@ -33,6 +34,17 @@ const { locale } = Astro.props;
             class="portrait portrait-dark"
             src={portrait}
             alt={t(locale, "hero.portraitAlt")}
+            width={516}
+            height={600}
+            format="webp"
+            quality={90}
+            loading="eager"
+          />
+          <Image
+            class="portrait portrait-light"
+            src={portraitWhite}
+            alt=""
+            aria-hidden="true"
             width={516}
             height={600}
             format="webp"
@@ -163,9 +175,26 @@ const { locale } = Astro.props;
     height: 100%;
     object-fit: contain;
   }
-  /* Both themes: the dark-theme image (accent glyphs) on a dark backing
-     panel in the dark page colour #1e1d29. Jack prefers it to the green
-     panel in the light theme. */
+  .portrait-frame :global(.portrait-light) {
+    display: none;
+  }
+  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-dark) {
+    display: none;
+  }
+  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-light) {
+    display: block;
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-dark) {
+      display: none;
+    }
+    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-light) {
+      display: block;
+    }
+  }
+  /* Both themes: dark backing panel in the dark page colour #1e1d29.
+     Dark theme: accent (teal) glyphs. Light theme: muted white glyphs
+     (#f4fbf8), as Jack asked. */
   /* Short screens (landscape phones, wide laptops): smaller portrait. */
   @media (max-height: 40rem) {
     .portrait-col {
