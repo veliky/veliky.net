@@ -164,6 +164,14 @@ const facts = [data.role, data.dates, data.location].filter(Boolean);
     font-family: var(--font-pixel);
   }
   /* Projects live in the left column under the description and chips. */
+  /* Generous air between the tech chips and the Projects heading
+     (~2.5-3rem), and a bit more under the heading before the tiles. */
+  .projects {
+    margin-top: clamp(2.5rem, 4vw, 3rem);
+  }
+  .projects h2 {
+    margin-bottom: var(--space-m);
+  }
   .projects .cards-grid {
     grid-template-columns: 1fr;
   }
