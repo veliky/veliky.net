@@ -75,7 +75,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "experience.done": "What I did",
     "experience.stack": "Stack",
     "experience.projects": "Projects",
-    "projects.featured": "Featured projects",
+    "projects.featured": "Projects",
     "projects.allPets": "All projects >>",
     "projects.title": "Projects",
     "projects.intro":
@@ -138,7 +138,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "experience.done": "Что делал",
     "experience.stack": "Стек",
     "experience.projects": "Проекты",
-    "projects.featured": "Избранные проекты",
+    "projects.featured": "Проекты",
     "projects.allPets": "Все проекты >>",
     "projects.title": "Проекты",
     "projects.intro":
@@ -201,7 +201,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "experience.done": "Qué hice",
     "experience.stack": "Stack",
     "experience.projects": "Proyectos",
-    "projects.featured": "Proyectos destacados",
+    "projects.featured": "Proyectos",
     "projects.allPets": "Todos los proyectos >>",
     "projects.title": "Proyectos",
     "projects.intro":
