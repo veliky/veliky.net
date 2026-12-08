@@ -1,6 +1,7 @@
 ---
-import { getImage } from "astro:assets";
-import portrait from "../../assets/portrait.png";
+import { Image } from "astro:assets";
+import portrait from "../../assets/portrait-accent.png";
+import portraitWhite from "../../assets/portrait-white.png";
 import ContactBlock from "../ContactBlock.astro";
 import Skills from "../Skills.astro";
 import { t } from "../../i18n/ui";
@@ -13,10 +14,11 @@ interface Props {
 const { locale } = Astro.props;
 // h1 / visible name is localized (SPEC §5).
 
-// The portrait is the old site's ASCII-art avatar, kept as an alpha mask:
-// the glyphs take the theme's accent color, so one optimized asset works in
-// light and dark. 516x600 source (2x) shown at 258x300 CSS px.
-const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
+// The portrait is the old site's ASCII-art avatar, 516x600 source (2x).
+// It is rendered as real <img> layers inside a frame, so nothing can paint
+// over the glyphs: the light theme shows a green backing panel (the frame)
+// with the white-glyph image on top; the dark theme shows the accent-glyph
+// image with no panel. Both images come from the same alpha mask.
 ---
 
 {
@@ -26,14 +28,35 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
 <section id="hero" class="hero">
   <div class="container">
     <div class="card">
-      <div class="portrait-frame">
-        <div
-          class="portrait"
-          role="img"
-          aria-label={t(locale, "hero.portraitAlt")}
-          style={`--portrait: url("${mask.src}")`}
-        >
+      <div class="portrait-col" id="profile">
+        <div class="portrait-frame">
+          <Image
+            class="portrait portrait-dark"
+            src={portrait}
+            alt={t(locale, "hero.portraitAlt")}
+            width={516}
+            height={600}
+            format="webp"
+            quality={90}
+            loading="eager"
+          />
+          <Image
+            class="portrait portrait-light"
+            src={portraitWhite}
+            alt=""
+            aria-hidden="true"
+            width={516}
+            height={600}
+            format="webp"
+            quality={90}
+            loading="eager"
+          />
         </div>
+        <p class="portrait-cta">
+          <a class="btn" href="#" data-email-trigger
+            >{t(locale, "cta.getInTouch")}</a
+          >
+        </p>
       </div>
       <div class="intro">
         <p class="subtitle">{t(locale, "hero.subtitle")}</p>
@@ -69,7 +92,7 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
   }
   /* Stacked layout (phones): center the portrait. */
   @media (max-width: 33.99rem) {
-    .portrait-frame {
+    .portrait-col {
       justify-self: center;
     }
   }
@@ -101,7 +124,7 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
       grid-template-columns: auto minmax(0, 1fr) minmax(14rem, 19rem);
       gap: var(--space-l);
     }
-    .portrait-frame {
+    .portrait-col {
       width: 190px;
     }
     .side {
@@ -114,54 +137,68 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
     .side :global(.skills) {
       height: 100%;
     }
-    .side :global(.cta) {
-      margin-top: auto;
-    }
   }
-  /* The frame sets the size; the portrait fills it. In the light theme the
-     frame is a green panel and the glyphs are white. */
-  .portrait-frame {
+  /* The frame sets the size; the glyph images fill it and sit on top of the
+     frame's background (the green panel in the light theme). */
+  /* Column = portrait + the "Get in touch" button under it, same width. */
+  .portrait-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-s);
     width: min(220px, 50vw);
+    scroll-margin-top: 5rem;
+  }
+  .portrait-cta {
+    margin: 0;
+  }
+  .portrait-cta .btn {
+    display: block;
+    padding-inline: var(--space-2xs);
+    text-align: center;
+  }
+  .portrait-frame {
+    position: relative;
+    width: 100%;
     aspect-ratio: 258 / 300;
     border-radius: 2px;
   }
-  .portrait {
+  .portrait-frame :global(.portrait) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    /* Dark: the accent glyphs, as before the muting. */
-    background-color: var(--color-accent);
-    -webkit-mask: var(--portrait) center / contain no-repeat;
-    mask: var(--portrait) center / contain no-repeat;
+    object-fit: contain;
   }
-  /* Light theme (explicit toggle, or system setting when no choice made):
-     green backing panel, white glyphs, using the dark-theme image. */
+  /* Dark (default): accent glyphs, no panel. Light: white glyphs on the
+     green panel. */
+  .portrait-frame :global(.portrait-light) {
+    display: none;
+  }
   :global(:root[data-theme="light"]) .portrait-frame {
     background: var(--color-primary);
   }
-  :global(:root[data-theme="light"]) .portrait {
-    background-color: #f4fbf8;
-    opacity: 1;
+  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-dark) {
+    display: none;
+  }
+  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-light) {
+    display: block;
   }
   @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme])) .portrait-frame,
-    :global(:root:not([data-theme="dark"])) .portrait-frame {
+    :global(:root:not([data-theme])) .portrait-frame {
       background: var(--color-primary);
     }
-    :global(:root:not([data-theme])) .portrait,
-    :global(:root:not([data-theme="dark"])) .portrait {
-      background-color: #f4fbf8;
-      opacity: 1;
+    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-dark) {
+      display: none;
+    }
+    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-light) {
+      display: block;
     }
   }
   /* Short screens (landscape phones, wide laptops): smaller portrait. */
   @media (max-height: 40rem) {
-    .portrait-frame {
+    .portrait-col {
       width: min(150px, 30vw);
-    }
-  }
-  @supports not ((mask-image: none) or (-webkit-mask-image: none)) {
-    .portrait-frame {
-      display: none;
     }
   }
   .subtitle {
