@@ -23,6 +23,11 @@
      bg-darken #1a1923 and dark2 #201f2c; light: mirrored steps). */
   --color-section-darker: light-dark(#e9e8f0, #1a1923);
   --color-section-lighter: light-dark(#f8f7fb, #201f2c);
+  /* Footer: own tinted background, a subtle top-to-bottom gradient
+     (page bg -> faint green tint). Opaque, so the fixed bottom-right haze
+     never tints it left-to-right. */
+  --color-footer-top: var(--color-bg);
+  --color-footer-bottom: light-dark(#e9eeec, #1d2b2e);
   /* Old header lattice pattern (80x45 tile) and its fade-out overlay. */
   --bg-lattice: light-dark(
     url("/bg/lattice-light.png"),

@@ -211,9 +211,31 @@ html.theme-fade *::after {
   );
 }
 
-/* Footer continues the page background that Projects fades into. */
+/* Footer: its own tinted background as a subtle VERTICAL gradient
+   (top = page bg, bottom = faint green tint). Fully opaque, so the fixed
+   bottom-right green haze cannot show through as a left-to-right tint. */
 .site-footer {
-  background-color: var(--color-bg);
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    var(--color-footer-top) 0,
+    var(--color-footer-bottom) 100%
+  );
+}
+/* Above the footer on pages without their own section bands the haze shows
+   through (stronger on the right). Cover it with a vertical fade into the
+   footer's top colour, behind the content, so the approach to the footer is
+   top-to-bottom only and there is no seam at the footer's top edge. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: clamp(8rem, 30vh, 18rem);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0, var(--color-footer-top) 100%);
 }
 
 /* Old-site text link: underlined with a bar, uppercase-free, glow on hover. */
