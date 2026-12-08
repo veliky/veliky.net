@@ -166,8 +166,9 @@ html.theme-fade *::after {
    - Hero: old lattice pattern that fades out downward into the page bg.
    - What I do: plain, slight vertical gradient.
    - Experience: darker band.
-   - Projects: lighter band.
-   - Footer: page bg.
+   - Projects: lighter band, fading back to the page bg.
+   - Footer: same page bg as the end of Projects (opaque, so the fixed
+     green haze on body does not tint it unevenly), no seam.
    Bands meet through short soft fades instead of hard edges. */
 #hero {
   position: relative;
@@ -208,6 +209,11 @@ html.theme-fade *::after {
     var(--color-section-lighter) calc(100% - clamp(2.5rem, 7vh, 5rem)),
     var(--color-bg) 100%
   );
+}
+
+/* Footer continues the page background that Projects fades into. */
+.site-footer {
+  background-color: var(--color-bg);
 }
 
 /* Old-site text link: underlined with a bar, uppercase-free, glow on hover. */
