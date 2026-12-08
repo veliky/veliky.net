@@ -41,37 +41,39 @@ const facts = [data.role, data.dates, data.location].filter(Boolean);
         {t(locale, "experience.back")}
       </a>
     </p>
-    <header class="head">
-      <h1>{data.company}</h1>
-      <p class="facts">
+    <div class="top">
+      <header class="head">
+        <h1>{data.company}</h1>
+        <p class="facts">
+          {
+            facts.map((f, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <span>{f}</span>
+              </>
+            ))
+          }
+        </p>
+        <p class="summary">{data.summary}</p>
         {
-          facts.map((f, i) => (
+          data.stack.length > 0 && (
             <>
-              {i > 0 && <span aria-hidden="true"> · </span>}
-              <span>{f}</span>
+              <h2 class="sr-only">{t(locale, "experience.stack")}</h2>
+              <ul class="chips">
+                {data.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
             </>
-          ))
+          )
         }
-      </p>
-      <p class="summary">{data.summary}</p>
-      {
-        data.stack.length > 0 && (
-          <>
-            <h2 class="sr-only">{t(locale, "experience.stack")}</h2>
-            <ul class="chips">
-              {data.stack.map((s) => (
-                <li>{s}</li>
-              ))}
-            </ul>
-          </>
-        )
-      }
-    </header>
+      </header>
 
-    <section class="block">
-      <h2>{t(locale, "experience.done")}</h2>
-      <div class="bullets"><Content /></div>
-    </section>
+      <section class="block">
+        <h2>{t(locale, "experience.done")}</h2>
+        <div class="bullets"><Content /></div>
+      </section>
+    </div>
 
     {
       cards.length > 0 && (
@@ -103,10 +105,22 @@ const facts = [data.role, data.dates, data.location].filter(Boolean);
 
 <style>
   .back {
-    margin: 0 0 var(--space-l);
+    margin: 0 0 var(--space-m);
   }
-  .head {
-    margin-bottom: var(--space-xl);
+  /* Wide screens: company facts on the left, what I did on the right. */
+  .top {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    margin-bottom: var(--space-l);
+  }
+  @media (min-width: 64rem) {
+    .top {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: start;
+    }
+    .top .block {
+      margin-top: 0;
+    }
   }
   h1 {
     margin: 0 0 var(--space-xs);
@@ -120,11 +134,11 @@ const facts = [data.role, data.dates, data.location].filter(Boolean);
     margin: 0 0 var(--space-m);
   }
   .block + .block {
-    margin-top: var(--space-xl);
+    margin-top: var(--space-l);
   }
   .block h2 {
     font-size: var(--step-2);
-    margin-bottom: var(--space-m);
+    margin-bottom: var(--space-s);
   }
   .bullets {
     max-width: 75ch;

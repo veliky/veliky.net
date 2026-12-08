@@ -9,8 +9,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-// Newest four employers; the rest are on /experience/.
-const entries = (await byLocale("experience", locale)).slice(0, 4);
+// Newest employers: 4 on most screens, 6 on wide ones; the rest are on /experience/.
+const entries = (await byLocale("experience", locale)).slice(0, 6);
 ---
 
 <section id="experience" class="section">
@@ -19,10 +19,10 @@ const entries = (await byLocale("experience", locale)).slice(0, 4);
     <p class="intro">{t(locale, "experience.intro")}</p>
   </div>
   <div class="band">
-    <ul class="container tiles">
+    <ul class="container tiles preview">
       {
-        entries.map(({ data }) => (
-          <li>
+        entries.map(({ data }, i) => (
+          <li class:list={{ extra: i >= 4 }}>
             <Tile
               href={employerPath(locale, data.key)}
               company={data.company}
@@ -44,6 +44,25 @@ const entries = (await byLocale("experience", locale)).slice(0, 4);
 </section>
 
 <style>
+  /* 4 tiles in a row from tablets up, 6 on wide screens (never an orphan). */
+  .preview {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  @media (min-width: 64rem) {
+    .preview {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (min-width: 90rem) {
+    .preview {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+  @media (max-width: 89.99rem) {
+    .extra {
+      display: none;
+    }
+  }
   h2 {
     margin-bottom: var(--space-2xs);
   }

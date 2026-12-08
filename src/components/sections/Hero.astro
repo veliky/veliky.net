@@ -1,7 +1,9 @@
 ---
 import { getImage } from "astro:assets";
 import portrait from "../../assets/portrait.png";
+import portraitLight from "../../assets/portrait-light.png";
 import ContactBlock from "../ContactBlock.astro";
+import Skills from "../Skills.astro";
 import { t } from "../../i18n/ui";
 import type { Locale } from "../../i18n/config";
 
@@ -16,6 +18,13 @@ const { locale } = Astro.props;
 // the glyphs take the theme's accent color, so one optimized asset works in
 // light and dark. 516x600 source (2x) shown at 258x300 CSS px.
 const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
+// Light theme gets its own mask: dark ink, no background lines (see
+// scripts/make-portrait-light.py).
+const maskLight = await getImage({
+  src: portraitLight,
+  format: "webp",
+  quality: 90,
+});
 ---
 
 {
@@ -29,7 +38,7 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
         class="portrait"
         role="img"
         aria-label={t(locale, "hero.portraitAlt")}
-        style={`--portrait: url("${mask.src}")`}
+        style={`--portrait: url("${mask.src}"); --portrait-light: url("${maskLight.src}")`}
       >
       </div>
       <div class="intro">
@@ -53,36 +62,88 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
         <p class="availability">{t(locale, "hero.availability")}</p>
         <ContactBlock locale={locale} />
       </div>
+      <div class="side">
+        <Skills locale={locale} />
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: var(--space-xl);
+    padding-block: clamp(var(--space-m), 5vh, var(--space-xl));
   }
+  /* Phone: one column. Tablet / small laptop: portrait + text, skills below.
+     Wide screen: portrait | text | skills in one row. */
   .card {
     display: grid;
     gap: var(--space-m) var(--space-l);
-    max-width: 58rem;
+    max-width: 100rem;
     margin-inline: auto;
     padding: var(--space-m);
     background: var(--color-bg-raised);
     box-shadow: var(--shadow-card);
   }
-  @media (min-width: 48rem) {
+  @media (min-width: 34rem) {
     .card {
       grid-template-columns: auto 1fr;
       align-items: start;
       padding: var(--space-l);
     }
+    .side {
+      grid-column: 1 / -1;
+      padding-top: var(--space-m);
+      border-top: 1px solid var(--color-border);
+    }
+  }
+  @media (min-width: 80rem) {
+    .card {
+      grid-template-columns: auto minmax(0, 1fr) minmax(14rem, 19rem);
+      gap: var(--space-l);
+    }
+    .portrait {
+      width: 190px;
+    }
+    .side {
+      grid-column: auto;
+      padding: 0 0 0 var(--space-m);
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+      align-self: stretch;
+    }
+    .side :global(.skills) {
+      height: 100%;
+    }
+    .side :global(.cta) {
+      margin-top: auto;
+    }
   }
   .portrait {
-    width: min(220px, 60vw);
+    width: min(220px, 50vw);
     aspect-ratio: 258 / 300;
+    --portrait-active: var(--portrait);
     background-color: var(--color-accent);
-    -webkit-mask: var(--portrait) center / contain no-repeat;
-    mask: var(--portrait) center / contain no-repeat;
+    -webkit-mask: var(--portrait-active) center / contain no-repeat;
+    mask: var(--portrait-active) center / contain no-repeat;
+  }
+  /* Light theme: the explicit toggle, or the system setting when no choice
+     was made. Dark ink on the light card instead of pale glyphs. */
+  :global(:root[data-theme="light"]) .portrait {
+    --portrait-active: var(--portrait-light);
+    background-color: var(--color-accent-bright);
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .portrait,
+    :global(:root:not([data-theme="dark"])) .portrait {
+      --portrait-active: var(--portrait-light);
+      background-color: var(--color-accent-bright);
+    }
+  }
+  /* Short screens (landscape phones, wide laptops): smaller portrait. */
+  @media (max-height: 40rem) {
+    .portrait {
+      width: min(150px, 30vw);
+    }
   }
   @supports not ((mask-image: none) or (-webkit-mask-image: none)) {
     .portrait {
@@ -98,6 +159,7 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
   }
   h1 {
     margin: 0 0 var(--space-s);
+    font-size: clamp(var(--step-3), 3vw + 1rem, var(--step-4));
     line-height: 1;
     text-shadow: none;
   }
@@ -119,10 +181,10 @@ const mask = await getImage({ src: portrait, format: "webp", quality: 90 });
   }
   .about {
     margin: 0 0 var(--space-s);
-    max-width: 60ch;
+    max-width: 62ch;
   }
   .availability {
-    margin: 0 0 var(--space-m);
+    margin: 0 0 var(--space-s);
     color: var(--color-gold);
     font-size: var(--step--1);
   }

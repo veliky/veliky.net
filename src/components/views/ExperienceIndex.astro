@@ -24,7 +24,7 @@ const entries = await byLocale("experience", locale);
     <p class="intro">{t(locale, "experience.intro")}</p>
   </div>
   <div class="band">
-    <ul class="container tiles">
+    <ul class="container tiles idx">
       {
         entries.map(({ data }) => (
           <li>
@@ -44,6 +44,12 @@ const entries = await byLocale("experience", locale);
 </Page>
 
 <style>
+  /* 7 employers: 4 + 3 on wide screens, never one lonely tile. */
+  @media (min-width: 64rem) {
+    .idx {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
   h1 {
     margin: 0 0 var(--space-2xs);
   }

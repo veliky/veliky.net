@@ -141,6 +141,12 @@ const { href, company, role, dates, more, cover } = Astro.props;
   .tile:focus-visible {
     outline-offset: 3px;
   }
+  /* Wide screens are short: flatter tiles. */
+  @media (min-width: 64rem) {
+    .tile {
+      aspect-ratio: 16 / 10;
+    }
+  }
   @media (max-width: 40rem) {
     .tile {
       aspect-ratio: 16 / 10;

@@ -17,7 +17,20 @@ const githubHref = "https://github.com/veliky";
     {
       /* SPEC §8: email assembled client-side from parts; absent from static HTML. */
     }
-    <a data-email-trigger href="#">{t(locale, "contacts.email")}</a>
+    <a data-email-trigger href="#" aria-label={t(locale, "contacts.email")}>
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"
+        ></path>
+      </svg>
+      <span data-email-text>{t(locale, "contacts.email")}</span>
+    </a>
   </li>
   <li>
     <a
@@ -67,7 +80,10 @@ const githubHref = "https://github.com/veliky";
   document.querySelectorAll("[data-email-trigger]").forEach((el) => {
     const addr = parts[0] + "@" + parts[1];
     el.setAttribute("href", "mailto:" + addr);
-    el.textContent = addr;
+    const text = el.querySelector("[data-email-text]");
+    if (text) text.textContent = addr;
+    // The visible text is now the address itself; no separate label needed.
+    el.removeAttribute("aria-label");
   });
 </script>
 
@@ -78,7 +94,7 @@ const githubHref = "https://github.com/veliky";
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-m);
+    gap: var(--space-2xs) var(--space-s);
   }
   .contacts a {
     display: inline-flex;

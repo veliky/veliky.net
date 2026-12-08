@@ -72,8 +72,8 @@
   --step-4: clamp(2.07rem, 1.46rem + 3.05vw, 3.55rem);
 
   /* ---- Layout ---- */
-  --container-max: 1180px; /* SPEC §6: ~1100–1200px */
-  --container-pad: var(--space-m);
+  --container-max: 1180px; /* SPEC §6: ~1100–1200px; wider below */
+  --container-pad: clamp(1rem, 3.5vw, 2rem);
 
   /* ---- Misc ---- */
   --radius: 4px;
@@ -86,4 +86,17 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Widescreen: monitors are wide and short, so use the width. Prose keeps its
+   own max-width in ch, so lines stay readable. */
+@media (min-width: 90rem) {
+  :root {
+    --container-max: 1480px;
+  }
+}
+@media (min-width: 128rem) {
+  :root {
+    --container-max: 1800px;
+  }
 }

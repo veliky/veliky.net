@@ -1,0 +1,103 @@
+---
+import { t } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+// Skills (grouped). Update here; labels are localized below.
+const automationItems = {
+  en: { telegram: "Telegram bots", whatsapp: "WhatsApp bots" },
+  ru: { telegram: "Боты для Telegram", whatsapp: "Боты для WhatsApp" },
+  es: { telegram: "Bots de Telegram", whatsapp: "Bots de WhatsApp" },
+} as const;
+const skillGroups = [
+  {
+    label: { en: "Frontend", ru: "Фронтенд", es: "Frontend" },
+    items: ["React", "TypeScript", "Vue", "Nuxt", "JavaScript"],
+  },
+  {
+    label: { en: "Backend", ru: "Бэкенд", es: "Backend" },
+    items: ["PHP", "Yii", "Supabase"],
+  },
+  {
+    label: { en: "Automation", ru: "Автоматизация", es: "Automatización" },
+    items: [automationItems[locale].telegram, automationItems[locale].whatsapp],
+  },
+] as const;
+const skillsLabel = { en: "Skills", ru: "Навыки", es: "Habilidades" }[locale];
+---
+
+<div class="skills">
+  <h2 class="skills-title">{skillsLabel}</h2>
+  <dl>
+    {
+      skillGroups.map((g) => (
+        <div class="skills-group">
+          <dt>{g.label[locale]}</dt>
+          <dd>
+            <ul>
+              {g.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="cta">
+    <a class="btn" href="#contacts">{t(locale, "cta.getInTouch")}</a>
+  </p>
+</div>
+
+<style>
+  .skills {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+  /* Small heading (not the big uppercase glow): it is a sidebar label. */
+  .skills-title {
+    margin: 0;
+    font-size: var(--step-1);
+    text-shadow: none;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .skills-group {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+  dd {
+    margin: 0;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-2xs);
+  }
+  li {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    padding: 0 var(--space-2xs);
+    font-size: var(--step--1);
+  }
+  /* The button sits at the right end, under the skills. */
+  .cta {
+    margin: 0;
+    text-align: right;
+  }
+</style>

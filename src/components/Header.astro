@@ -167,7 +167,7 @@ function current(section: string | undefined) {
   nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-xl);
+    gap: var(--space-xs) clamp(var(--space-m), 4vw, var(--space-xl));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -215,7 +215,15 @@ function current(section: string | undefined) {
     border-color: var(--color-accent);
   }
 
-  @media (max-width: 47.99rem) {
+  /* Landscape phones and other very short screens: a sticky header would
+     eat a third of the screen, so it scrolls away with the page. */
+  @media (max-height: 32rem) {
+    .site-header {
+      position: static;
+    }
+  }
+
+  @media (max-width: 61.99rem) {
     :global(.js) .menu-btn {
       display: inline-flex;
     }

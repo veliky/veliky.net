@@ -12,7 +12,22 @@ const { locale } = Astro.props;
 
 <section id="contacts" class="section">
   <div class="container">
-    <h2>{t(locale, "section.contacts")}</h2>
-    <ContactBlock locale={locale} />
+    <div class="row">
+      <h2>{t(locale, "section.contacts")}</h2>
+      <ContactBlock locale={locale} />
+    </div>
   </div>
 </section>
+
+<style>
+  /* Heading and links on one row when there is room. */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-xl);
+  }
+  h2 {
+    margin: 0;
+  }
+</style>
