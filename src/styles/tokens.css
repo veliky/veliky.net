@@ -19,6 +19,20 @@
   --color-border: light-dark(#c9c7d6, #34324a);
   /* Full-width strip behind tile rows. */
   --color-band: light-dark(#e4e2ec, #17161f);
+  /* Home section bands, echoing the old site's variety (dark: old
+     bg-darken #1a1923 and dark2 #201f2c; light: mirrored steps). */
+  --color-section-darker: light-dark(#e9e8f0, #1a1923);
+  --color-section-lighter: light-dark(#f8f7fb, #201f2c);
+  /* Old header lattice pattern (80x45 tile) and its fade-out overlay. */
+  --bg-lattice: light-dark(
+    url("/bg/lattice-light.png"),
+    url("/bg/lattice.png")
+  );
+  --bg-lattice-fade: linear-gradient(
+    light-dark(rgb(248 247 251 / 0.1), rgb(52 50 71 / 0.1)),
+    light-dark(rgb(243 242 247 / 0.3), rgb(30 29 41 / 0.3)),
+    light-dark(rgb(243 242 247 / 0.8), rgb(30 29 41 / 0.8))
+  );
 
   /* ---- Text ---- */
   --color-heading: light-dark(#14131c, #ffffff);

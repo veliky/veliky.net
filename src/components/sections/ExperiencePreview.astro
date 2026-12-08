@@ -44,23 +44,8 @@ const entries = (await byLocale("experience", locale)).slice(0, 6);
 </section>
 
 <style>
-  /* Full-width tinted band for variety: page bg mixed with a little of the
-     brand green, fading in and out vertically so there are no hard edges. */
-  .exp-band {
-    --exp-tint: color-mix(
-      in srgb,
-      light-dark(#216b58, #35af95) 7%,
-      var(--color-bg)
-    );
-    background: linear-gradient(
-      to bottom,
-      var(--color-bg) 0,
-      var(--exp-tint) clamp(2rem, 6vh, 4rem),
-      var(--exp-tint) calc(100% - clamp(2rem, 6vh, 4rem)),
-      var(--color-bg) 100%
-    );
-  }
-  /* The inner tile strip shares the section tint instead of its own band. */
+  /* The inner tile strip shares the section's darker band background
+     (set on #experience in global.css) instead of its own band colour. */
   .exp-band .band {
     background: transparent;
   }

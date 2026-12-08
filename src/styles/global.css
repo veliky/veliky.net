@@ -160,8 +160,55 @@ html.theme-fade *::after {
   /* Tighter on short screens: scale with the viewport height. */
   padding-block: clamp(var(--space-l), 7vh, var(--space-xl));
 }
-/* No border lines between sections: they are separated by spacing (and the
-   tinted Experience band on the home page). */
+/* No border lines between sections: they are separated by spacing and by
+   background tone only, as on the old site.
+   Home, top to bottom:
+   - Hero: old lattice pattern that fades out downward into the page bg.
+   - What I do: plain, slight vertical gradient.
+   - Experience: darker band.
+   - Projects: lighter band.
+   - Footer: page bg.
+   Bands meet through short soft fades instead of hard edges. */
+#hero {
+  position: relative;
+  isolation: isolate;
+  background-color: light-dark(var(--color-bg), #201f2c);
+  background-image: var(--bg-lattice);
+  background-repeat: repeat;
+  background-position: 10% 25%;
+}
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg-lattice-fade);
+}
+#what-i-do {
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg) 0,
+    var(--color-section-lighter) 100%
+  );
+}
+#experience {
+  background: linear-gradient(
+    to bottom,
+    var(--color-section-lighter) 0,
+    var(--color-section-darker) clamp(2.5rem, 7vh, 5rem),
+    var(--color-section-darker) 100%
+  );
+}
+#projects {
+  background: linear-gradient(
+    to bottom,
+    var(--color-section-darker) 0,
+    var(--color-section-lighter) clamp(2.5rem, 7vh, 5rem),
+    var(--color-section-lighter) calc(100% - clamp(2.5rem, 7vh, 5rem)),
+    var(--color-bg) 100%
+  );
+}
 
 /* Old-site text link: underlined with a bar, uppercase-free, glow on hover. */
 .link-more {
