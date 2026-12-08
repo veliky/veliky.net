@@ -1,7 +1,7 @@
 ---
 locale: en
 order: 3
-title: Support and optimization of existing sites
+title: "Frontend: Vue and React"
 ---
 
-Placeholder — maintaining, speeding up and fixing existing sites.
+Interfaces and single-page applications in Vue/Nuxt and React with TypeScript.

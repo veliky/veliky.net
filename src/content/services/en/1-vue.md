@@ -1,7 +1,7 @@
 ---
 locale: en
 order: 1
-title: Vue / Nuxt applications
+title: Full-stack web applications
 ---
 
-Placeholder — building Vue and Nuxt single-page and server-rendered applications.
+Web apps built end to end, from the interface to the backend and database. Historically Vue/Nuxt and PHP (Yii, own PHP frameworks); recently React, TypeScript and Supabase.

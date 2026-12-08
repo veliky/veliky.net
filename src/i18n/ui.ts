@@ -15,23 +15,23 @@ export const meta: Record<Locale, Meta> = {
   en: {
     lang: "en",
     title:
-      "Eugene Veliky — Senior Frontend Engineer (Vue.js / WordPress) · Barcelona",
+      "Eugene Veliky — Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
     description:
-      "Senior Frontend Engineer in Barcelona. Vue/Nuxt applications, WordPress/WooCommerce development, support and optimization of existing sites.",
+      "Senior Full-Stack Engineer in Barcelona with about 10 years of experience. Full-stack web apps with React, TypeScript, Vue/Nuxt and PHP, plus Telegram and WhatsApp automation.",
   },
   ru: {
     lang: "ru",
     title:
-      "Евгений Великий — Senior Frontend-разработчик (Vue.js / WordPress) · Барселона",
+      "Евгений Великий — Senior Full-Stack разработчик (React, Vue, TypeScript) · Барселона",
     description:
-      "Senior Frontend-разработчик из Барселоны. Приложения на Vue/Nuxt, разработка на WordPress/WooCommerce, поддержка и оптимизация существующих сайтов.",
+      "Senior full-stack разработчик из Барселоны, около 10 лет опыта. Full-stack веб-приложения на React, TypeScript, Vue/Nuxt и PHP, автоматизация и боты для Telegram и WhatsApp.",
   },
   es: {
     lang: "es",
     title:
-      "Eugenio Veliky — Senior Frontend Engineer (Vue.js / WordPress) · Barcelona",
+      "Eugenio Veliky — Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
     description:
-      "Senior Frontend Engineer en Barcelona. Aplicaciones Vue/Nuxt, desarrollo WordPress/WooCommerce, mantenimiento y optimización de sitios existentes.",
+      "Senior Full-Stack Engineer en Barcelona con unos 10 años de experiencia. Aplicaciones web full-stack con React, TypeScript, Vue/Nuxt y PHP, y automatización y bots para Telegram y WhatsApp.",
   },
 };
 
@@ -40,7 +40,7 @@ export const ui: Record<Locale, Record<string, string>> = {
   en: {
     // Visible name — localized everywhere in the UI (SPEC §5/§2).
     name: "Eugene Veliky",
-    "hero.subtitle": "Senior Frontend Engineer",
+    "hero.subtitle": "Senior Full-Stack Engineer",
     "hero.location": "Barcelona",
     "hero.availability":
       "Open to full-time roles, contracts and freelance projects",
@@ -62,7 +62,7 @@ export const ui: Record<Locale, Record<string, string>> = {
   },
   ru: {
     name: "Евгений Великий",
-    "hero.subtitle": "Senior Frontend-разработчик",
+    "hero.subtitle": "Senior Full-Stack разработчик",
     "hero.location": "Барселона",
     "hero.availability":
       "Открыт к работе в штате, контрактам и фриланс-проектам",
@@ -84,7 +84,7 @@ export const ui: Record<Locale, Record<string, string>> = {
   },
   es: {
     name: "Eugenio Veliky",
-    "hero.subtitle": "Senior Frontend Engineer",
+    "hero.subtitle": "Senior Full-Stack Engineer",
     "hero.location": "Barcelona",
     "hero.availability":
       "Disponible para puestos full-time, contratos y proyectos freelance",

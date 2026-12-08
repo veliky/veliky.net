@@ -1,7 +1,7 @@
 ---
 locale: es
 order: 1
-title: Aplicaciones Vue / Nuxt
+title: Aplicaciones web full-stack
 ---
 
-Marcador de posición — aplicaciones SPA y con renderizado en servidor en Vue y Nuxt.
+Aplicaciones web de principio a fin, desde la interfaz hasta el backend y la base de datos. Antes Vue/Nuxt y PHP (Yii, frameworks PHP propios); últimamente React, TypeScript y Supabase.

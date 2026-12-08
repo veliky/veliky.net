@@ -1,7 +1,7 @@
 ---
 locale: ru
 order: 1
-title: Приложения на Vue / Nuxt
+title: Full-stack веб-приложения
 ---
 
-Плейсхолдер — одностраничные и server-rendered приложения на Vue и Nuxt.
+Веб-приложения под ключ: от интерфейса до бэкенда и базы данных. Раньше Vue/Nuxt и PHP (Yii, собственные PHP-фреймворки), в последнее время React, TypeScript и Supabase.

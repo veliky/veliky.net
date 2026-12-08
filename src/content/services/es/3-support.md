@@ -1,7 +1,7 @@
 ---
 locale: es
 order: 3
-title: Mantenimiento y optimización de sitios existentes
+title: "Frontend: Vue y React"
 ---
 
-Marcador de posición — mantenimiento, optimización y corrección de sitios existentes.
+Interfaces y aplicaciones de una sola página en Vue/Nuxt y React con TypeScript.
