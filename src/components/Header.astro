@@ -15,6 +15,7 @@ const home = localizedPath(locale);
 
 // Home sections are anchors; experience and pet projects are pages.
 const navItems = [
+  { href: `${home}#profile`, key: "nav.profile" },
   { href: `${home}#what-i-do`, key: "nav.whatIDo" },
   {
     href: localizedPath(locale, "/experience/"),
@@ -26,7 +27,6 @@ const navItems = [
     key: "nav.projects",
     section: "/projects/",
   },
-  { href: `${home}#contacts`, key: "nav.contacts" },
 ] as const;
 
 function current(section: string | undefined) {
