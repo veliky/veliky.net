@@ -10,9 +10,17 @@ interface Props {
 
 const { locale } = Astro.props;
 const services = await byLocale("services", locale);
+// Pixel icons (Pixelarticons, MIT) by card order: 1 full-stack, 2 automation,
+// 3 frontend. Inlined, so no icon dependency.
+const icons: Record<number, string> = {
+  1: "M11 18H9v-4h2v4Zm-4-1H5v-2h2v2Zm12-2v2h-2v-2h2ZM5 15H3v-2h2v2Zm16 0h-2v-2h2v2Zm-8-1h-2v-4h2v4ZM3 13H1v-2h2v2Zm20 0h-2v-2h2v2ZM5 11H3V9h2v2Zm16 0h-2V9h2v2Zm-6-1h-2V6h2v4ZM7 9H5V7h2v2Zm12 0h-2V7h2v2Z",
+  2: "M5 7h14v2H5zm0 12h14v2H5zM3 9h2v10H3zm16 0h2v10h-2zM1 13h2v2H1zm20 0h2v2h-2zM11 5h2v2h-2zM7 3h4v2H7zm1 9h2v4H8zm6 0h2v4h-2z",
+  3: "M20 20H4v-2h4v-8H4v8H2V6h2v2h16V6h2v12h-2v-8H10v8h10v2Zm0-14H4V4h16v2Z",
+};
 const rendered = await Promise.all(
   services.map(async (entry) => ({
     title: entry.data.title,
+    icon: icons[entry.data.order],
     Content: (await render(entry)).Content,
   })),
 );
@@ -23,9 +31,24 @@ const rendered = await Promise.all(
     <h2>{t(locale, "section.whatIDo")}</h2>
     <ul class="services">
       {
-        rendered.map(({ title, Content }) => (
+        rendered.map(({ title, icon, Content }) => (
           <li>
-            <h3>{title}</h3>
+            <div class="head">
+              {icon && (
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  shape-rendering="crispEdges"
+                >
+                  <path d={icon} />
+                </svg>
+              )}
+              <h3>{title}</h3>
+            </div>
             <Content />
           </li>
         ))
@@ -48,6 +71,30 @@ const rendered = await Promise.all(
     background: var(--color-bg-raised);
     box-shadow: var(--shadow-card);
     padding: var(--space-m);
+    transition:
+      box-shadow var(--t) var(--ease),
+      border-color var(--t) var(--ease);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin: 0 0 var(--space-2xs);
+  }
+  .icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    color: var(--color-accent);
+    transition:
+      color var(--t) var(--ease),
+      filter var(--t) var(--ease);
+  }
+  .services li:hover .icon {
+    color: var(--color-accent-bright);
+    filter: drop-shadow(
+      0 0 6px color-mix(in srgb, var(--color-accent) 60%, transparent)
+    );
   }
   .services h3 {
     margin: 0 0 var(--space-2xs);

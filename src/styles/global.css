@@ -88,9 +88,18 @@ a:hover {
   color: var(--color-gold);
 }
 
-/* Visible focus state (SPEC §12). */
+/* Text selection and tap highlight in the site palette, not browser blue. */
+::selection {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+html {
+  -webkit-tap-highlight-color: rgb(53 175 149 / 0.25);
+}
+
+/* Visible focus state (SPEC §12): accent, not the browser blue. */
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
