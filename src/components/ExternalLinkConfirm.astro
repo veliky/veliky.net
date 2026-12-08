@@ -1,0 +1,163 @@
+---
+import { t } from "../i18n/ui";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+{/*
+  Confirmation before leaving for another site. Without JS the <dialog> stays
+  closed and external links behave as normal. One delegated click handler.
+*/}
+<dialog class="leave-dialog" id="leave-dialog" aria-labelledby="leave-dialog-title">
+  <div class="leave-box">
+    <h2 class="leave-title" id="leave-dialog-title">{t(locale, "leave.title")}</h2>
+    <p class="leave-text">{t(locale, "leave.text")}</p>
+    <p class="leave-target"><span data-leave-domain></span></p>
+    <div class="leave-actions">
+      <button type="button" class="btn" data-leave-cancel autofocus>
+        {t(locale, "leave.cancel")}
+      </button>
+      <a class="btn btn-solid" data-leave-continue href="#" target="_blank" rel="noopener noreferrer">
+        {t(locale, "leave.continue")}
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById("leave-dialog");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    var domainEl = dialog.querySelector("[data-leave-domain]");
+    var continueEl = dialog.querySelector("[data-leave-continue]");
+    var cancelEl = dialog.querySelector("[data-leave-cancel]");
+    var opener = null;
+
+    function externalLink(target) {
+      var a = target && target.closest ? target.closest("a[href]") : null;
+      if (!a || a === continueEl) return null;
+      var url;
+      try {
+        url = new URL(a.href, location.href);
+      } catch (e) {
+        return null;
+      }
+      if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+      if (url.host === location.host) return null;
+      return a;
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = externalLink(e.target);
+      if (!a) return;
+      e.preventDefault();
+      opener = a;
+      var url = new URL(a.href, location.href);
+      domainEl.textContent = url.host.replace(/^www\./, "");
+      continueEl.setAttribute("href", url.href);
+      dialog.showModal();
+      cancelEl.focus();
+    });
+
+    cancelEl.addEventListener("click", function () {
+      dialog.close();
+    });
+    continueEl.addEventListener("click", function () {
+      dialog.close();
+    });
+    // Backdrop click: the dialog element itself only receives clicks outside the box.
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+    // Esc fires "cancel" then "close"; focus goes back to the clicked link.
+    // Keep Tab / Shift+Tab inside the dialog (some browsers move focus to
+    // <body> between the last and first control of a modal dialog).
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var items = [cancelEl, continueEl];
+      var i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      if (i === -1) {
+        items[0].focus();
+      } else {
+        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      }
+    });
+    dialog.addEventListener("close", function () {
+      if (opener && document.contains(opener)) opener.focus();
+      opener = null;
+    });
+  })();
+</script>
+
+<style>
+  .leave-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    max-width: min(26rem, calc(100vw - 2rem));
+    width: 100%;
+  }
+  .leave-dialog::backdrop {
+    background: light-dark(rgb(30 29 41 / 0.45), rgb(10 9 16 / 0.7));
+  }
+  .leave-box {
+    padding: var(--space-m);
+    background: var(--color-bg-raised);
+    border: 2px solid var(--color-accent);
+    box-shadow:
+      0 0.35rem 0 var(--color-surface),
+      var(--shadow-card);
+    text-align: center;
+  }
+  .leave-title {
+    margin: 0 0 var(--space-s);
+    font-family: var(--font-pixel);
+    font-size: var(--step-2, 1.6rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--color-heading);
+  }
+  .leave-text {
+    margin: 0 0 var(--space-2xs);
+    color: var(--color-text-muted);
+  }
+  .leave-target {
+    margin: 0 0 var(--space-m);
+    font-family: var(--font-pixel);
+    font-size: var(--step-1);
+    color: var(--color-accent);
+    overflow-wrap: anywhere;
+  }
+  .leave-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s) var(--space-m);
+  }
+  .leave-actions .btn {
+    cursor: pointer;
+    background-color: transparent;
+  }
+  .leave-actions .btn-solid {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .leave-actions .btn-solid:hover {
+    background-color: var(--color-accent-bright);
+  }
+  @media (max-width: 24rem) {
+    .leave-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+</style>

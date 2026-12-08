@@ -100,6 +100,10 @@ export const ui: Record<Locale, Record<string, string>> = {
     "page.projects.title": "Projects — Eugene Veliky",
     "page.projects.description":
       "Projects by Eugene Veliky: web apps and sites built for employers and clients, plus pet projects such as a 24/7 online radio, a Spanish verb trainer and a Chrome extension.",
+    "leave.title": "You're leaving veliky.net",
+    "leave.text": "This link opens another site:",
+    "leave.continue": "Continue",
+    "leave.cancel": "Cancel",
   },
   ru: {
     name: "Евгений Великий",
@@ -163,6 +167,10 @@ export const ui: Record<Locale, Record<string, string>> = {
     "page.projects.title": "Проекты — Евгений Великий",
     "page.projects.description":
       "Проекты Евгения Великого: веб-приложения и сайты для работодателей и клиентов, а также пет-проекты: онлайн-радио 24/7, тренажёр испанских глаголов, расширение для Chrome.",
+    "leave.title": "Вы покидаете veliky.net",
+    "leave.text": "Эта ссылка ведёт на другой сайт:",
+    "leave.continue": "Перейти",
+    "leave.cancel": "Отмена",
   },
   es: {
     name: "Eugenio Veliky",
@@ -226,6 +234,10 @@ export const ui: Record<Locale, Record<string, string>> = {
     "page.projects.title": "Proyectos — Eugenio Veliky",
     "page.projects.description":
       "Proyectos de Eugenio Veliky: aplicaciones y webs hechas para empleadores y clientes, y proyectos personales como una radio online 24/7, un entrenador de verbos en español y una extensión de Chrome.",
+    "leave.title": "Vas a salir de veliky.net",
+    "leave.text": "Este enlace abre otro sitio:",
+    "leave.continue": "Continuar",
+    "leave.cancel": "Cancelar",
   },
 };
 

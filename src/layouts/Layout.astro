@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { locales, localizedPath, type Locale } from "../i18n/config";
 import { meta } from "../i18n/ui";
+import ExternalLinkConfirm from "../components/ExternalLinkConfirm.astro";
 
 interface Props {
   locale: Locale;
@@ -173,5 +174,6 @@ const personLd = {
   </head>
   <body>
     <slot />
+    <ExternalLinkConfirm locale={locale} />
   </body>
 </html>
