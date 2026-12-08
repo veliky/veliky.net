@@ -104,11 +104,23 @@ const { locale } = Astro.props;
   .card {
     display: grid;
     gap: var(--space-m) var(--space-l);
-    max-width: 100rem;
+    /* A bit narrower than the sections below on wide screens, so the hero
+       background shows on both sides; same width as them otherwise. */
+    max-width: 100%;
     margin-inline: auto;
     padding: var(--space-m);
     background: var(--color-bg-raised);
     box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 75rem) {
+    .card {
+      max-width: calc(100% - 6rem);
+    }
+  }
+  @media (min-width: 100rem) {
+    .card {
+      max-width: calc(100% - 10rem);
+    }
   }
   @media (min-width: 34rem) {
     .card {
@@ -255,10 +267,12 @@ const { locale } = Astro.props;
       opacity: 0;
     }
   }
+  /* Jack wants the terminal cursor to blink even when the OS has animations
+     off (prefers-reduced-motion), which the global reset would otherwise
+     freeze with `animation: none !important`. */
   @media (prefers-reduced-motion: reduce) {
     .cursor {
-      animation: none;
-      opacity: 1;
+      animation: cursor-blink 1s step-end infinite !important;
     }
   }
   .availability {
