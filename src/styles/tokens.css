@@ -1,7 +1,7 @@
 /*
  * Design tokens — SPEC §7. All colors, spacing and type scale as custom
- * properties. Placeholder palette (green accent); values are sensible defaults
- * and will be tuned later.
+ * properties. Palette ported from the original veliky.net (2023): violet-black
+ * background, pale teal text, deep green primary, teal accent, gold secondary.
  *
  * Themes: every color is a light-dark(light, dark) pair. `color-scheme`
  * follows the system by default; the theme toggle sets data-theme="light" or
@@ -11,22 +11,42 @@
 :root {
   color-scheme: light dark;
 
-  /* ---- Color: terminal / pixel identity, green accent ---- */
-  --color-bg: light-dark(#f7f8f4, #0b0f0c);
-  --color-bg-raised: light-dark(#ffffff, #111612);
-  --color-surface: light-dark(#ffffff, #131a15);
-  --color-border: light-dark(#9fb0a4, #25332a);
+  /* ---- Surfaces ---- */
+  --color-bg: light-dark(#f3f2f7, #1e1d29);
+  --color-bg-raised: light-dark(#ffffff, #201f2c);
+  /* Inset areas, e.g. behind screenshots. */
+  --color-surface: light-dark(#ffffff, #17161f);
+  --color-border: light-dark(#c9c7d6, #34324a);
+  /* Full-width strip behind tile rows. */
+  --color-band: light-dark(#e4e2ec, #17161f);
 
-  --color-text: light-dark(#0b0f0c, #d4e0d6);
-  --color-text-muted: light-dark(#3b4a40, #8aa090);
-  --color-text-dim: light-dark(#4a5a50, #738b7b);
+  /* ---- Text ---- */
+  --color-heading: light-dark(#14131c, #ffffff);
+  --color-text: light-dark(#1e1d29, #a2cecb);
+  --color-text-muted: light-dark(#45435a, #8aa9a7);
+  --color-text-dim: light-dark(#55536a, #7d9a98);
 
-  --color-accent: light-dark(#166534, #4ade80); /* green */
-  --color-accent-bright: light-dark(#14532d, #86efac);
-  --color-accent-dim: light-dark(#3f6b4f, #5a9a6c);
-  --color-on-accent: light-dark(#f7f8f4, #07120b);
+  /* ---- Brand ---- */
+  /* Primary: name badge, tile captions (white text on it: 6.3:1). */
+  --color-primary: #216b58;
+  --color-primary-deep: #164a3d;
+  --color-on-primary: #ffffff;
+  /* Accent: links and interactive text. */
+  --color-accent: light-dark(#17705d, #35af95);
+  --color-accent-bright: light-dark(#0f5848, #5fd0b6);
+  --color-accent-dim: light-dark(#3f7d6e, #2b8a75);
+  --color-on-accent: light-dark(#ffffff, #17161f);
+  /* Secondary: hover color for links, small highlights. */
+  --color-gold: light-dark(#7a5a1e, #d2a865);
 
-  --color-focus: var(--color-accent-bright);
+  --color-focus: var(--color-gold);
+
+  /* Soft green glow on text, dark only (light-dark() takes colors only, so
+     the light value is a transparent shadow). */
+  --glow: 0 0 10px light-dark(transparent, rgb(33 107 88 / 0.9));
+  --glow-gold: 0 0 10px light-dark(transparent, #d2a865);
+  --shadow-card: 0 3px 12px light-dark(rgb(30 29 41 / 0.12), rgb(0 0 0 / 0.45));
+
   /* ---- Spacing scale ---- */
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
@@ -37,7 +57,7 @@
   --space-xl: 4rem;
   --space-2xl: 6rem;
 
-  /* ---- Type families. Pixel font only for h1/headings/labels (SPEC §6) ---- */
+  /* ---- Type families. Pixel font for headings/labels (SPEC §6) ---- */
   --font-pixel: "Tiny5", ui-monospace, monospace;
   --font-mono:
     "IBM Plex Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo,

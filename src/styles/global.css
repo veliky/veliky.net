@@ -17,7 +17,11 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-bg);
+  /* Faint green haze from the bottom right, as on the old site (dark only). */
   color: var(--color-text);
   font-family: var(--font-mono);
   font-size: var(--step-0);
@@ -25,30 +29,50 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+main {
+  flex: 1 0 auto;
+}
+/* Faint green haze from the bottom right of the screen, as on the old site
+   (dark only). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 90% 100%,
+    light-dark(transparent, rgb(33 107 88 / 0.14)),
+    transparent 60%
+  );
+}
 
 h1,
 h2,
 h3 {
   text-wrap: balance;
+  color: var(--color-heading);
 }
 
-/* Pixel face for h1 + section headings only (SPEC §6); body stays mono. */
+/* Pixel face, uppercase and a soft glow for headings (old-site look). */
 h1,
 h2 {
   font-family: var(--font-pixel);
   font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: var(--glow);
 }
 h1 {
   font-size: var(--step-4);
-  color: var(--color-accent);
 }
 h2 {
-  font-size: var(--step-2);
+  font-size: var(--step-3);
+  margin: 0 0 var(--space-l);
 }
 h3 {
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 a {
@@ -57,9 +81,8 @@ a {
   text-underline-offset: 0.2em;
   transition: color 150ms ease;
 }
-
 a:hover {
-  color: var(--color-accent-bright);
+  color: var(--color-gold);
 }
 
 /* Visible focus state (SPEC §12). */
@@ -93,13 +116,75 @@ img {
   padding-inline: var(--container-pad);
 }
 
-/* Base section rhythm (structural; visual design is a later step). */
 .section {
   padding-block: var(--space-xl);
+}
+.section + .section {
   border-top: 1px solid var(--color-border);
 }
 
-/* Text for assistive tech only (e.g. the full name next to the EV monogram). */
+/* Old-site text link: underlined with a bar, uppercase-free, glow on hover. */
+.link-more {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 2px solid currentColor;
+  color: var(--color-text);
+  text-decoration: none;
+  font-family: var(--font-pixel);
+  font-size: var(--step-0);
+  letter-spacing: 0.03em;
+}
+.link-more:hover {
+  color: var(--color-gold);
+  text-shadow: var(--glow-gold);
+}
+
+/* Outlined button with a press-down shadow (old-site .evp-btn). */
+.btn {
+  display: inline-block;
+  padding: var(--space-2xs) var(--space-m);
+  border: 2px solid var(--color-accent);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25em 0 var(--color-surface);
+  color: var(--color-accent);
+  font-family: var(--font-pixel);
+  font-size: var(--step-0);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  position: relative;
+  top: 0;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    top 100ms ease;
+}
+.btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.btn:active {
+  top: 0.25rem;
+}
+
+/* Tech/stack chips. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 0.1em var(--space-2xs);
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-bg-raised);
+  font-size: var(--step--1);
+}
+
+/* Text for assistive tech only. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -110,4 +195,36 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Full-width strip behind a row of employer tiles (old-site look). */
+.band {
+  padding-block: var(--space-l);
+  background: var(--color-band);
+}
+
+/* Employer tiles and project cards. */
+.tiles,
+.cards-grid {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.container.tiles {
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+.cards-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+.cards-grid > li {
+  display: flex;
+}
+.cards-grid > li > * {
+  flex: 1;
 }
