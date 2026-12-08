@@ -140,7 +140,7 @@ const { locale } = Astro.props;
       gap: var(--space-l);
     }
     .portrait-col {
-      width: 190px;
+      width: 150px;
     }
     .side {
       grid-column: auto;
@@ -161,7 +161,9 @@ const { locale } = Astro.props;
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-s);
-    width: min(220px, 50vw);
+    /* Old-site portrait size, measured on Jack's old-site screenshot
+       (glyph block ~303x362 px at 2x => ~150x180 CSS px). */
+    width: min(150px, 50vw);
     scroll-margin-top: 5rem;
   }
   .portrait-cta {
@@ -175,7 +177,8 @@ const { locale } = Astro.props;
   .portrait-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 258 / 300;
+    /* Old site: div.evp-profile__avatar is 150x180 CSS px (DevTools). */
+    aspect-ratio: 150 / 180;
     border-radius: 2px;
     background: #1e1d29;
     overflow: hidden;
