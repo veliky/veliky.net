@@ -175,20 +175,24 @@ function current(section: string | undefined) {
   nav a {
     display: inline-block;
     padding-block: var(--space-2xs);
+    border-bottom: 2px solid transparent;
     color: var(--color-text);
     text-decoration: none;
+    transition:
+      color var(--t) var(--ease),
+      border-color var(--t) var(--ease);
   }
   nav a:hover {
     color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+    border-bottom-color: color-mix(
+      in srgb,
+      var(--color-accent) 55%,
+      transparent
+    );
   }
   nav a[aria-current] {
     color: var(--color-heading);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
+    border-bottom-color: var(--color-accent);
   }
   .tools {
     display: flex;
@@ -209,6 +213,9 @@ function current(section: string | undefined) {
     color: var(--color-text);
     font: inherit;
     cursor: pointer;
+    transition:
+      color var(--t) var(--ease),
+      border-color var(--t) var(--ease);
   }
   .menu-btn:hover {
     color: var(--color-accent);

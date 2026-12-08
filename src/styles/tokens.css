@@ -75,6 +75,12 @@
   --container-max: 1180px; /* SPEC §6: ~1100–1200px; wider below */
   --container-pad: clamp(1rem, 3.5vw, 2rem);
 
+  /* ---- Motion: short, ease-out, never moves layout ---- */
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --t-fast: 180ms;
+  --t: 260ms;
+  --t-slow: 420ms;
+
   /* ---- Misc ---- */
   --radius: 4px;
   --line-height: 1.6;

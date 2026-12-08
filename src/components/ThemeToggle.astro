@@ -107,6 +107,9 @@ const modes = [
     background: transparent;
     color: var(--color-text-muted);
     cursor: pointer;
+    transition:
+      color var(--t) var(--ease),
+      background-color var(--t) var(--ease);
   }
   button:hover {
     color: var(--color-accent-bright);

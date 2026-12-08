@@ -152,6 +152,12 @@ const personLd = {
               if (mode === "system") localStorage.removeItem(KEY);
               else localStorage.setItem(KEY, mode);
             } catch (e) {}
+            // Cross-fade colours for a moment; never on first load.
+            root.classList.add("theme-fade");
+            clearTimeout(window.__themeFade);
+            window.__themeFade = setTimeout(function () {
+              root.classList.remove("theme-fade");
+            }, 450);
             apply(mode);
           },
         };

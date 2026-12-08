@@ -58,6 +58,13 @@ const { href, company, role, dates, more, cover } = Astro.props;
     box-shadow: var(--shadow-card);
     color: var(--color-on-primary);
     text-decoration: none;
+    transition: box-shadow var(--t) var(--ease);
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    box-shadow:
+      var(--shadow-card),
+      0 0 18px color-mix(in srgb, var(--color-primary) 55%, transparent);
   }
   .tile-img {
     width: 100%;
@@ -66,8 +73,8 @@ const { href, company, role, dates, more, cover } = Astro.props;
     object-position: top left;
     filter: grayscale(1) brightness(0.8);
     transition:
-      filter 300ms ease,
-      transform 400ms ease;
+      filter var(--t-slow) var(--ease),
+      transform var(--t-slow) var(--ease);
   }
   /* No screenshot: the company name on a pixel-dither pattern. */
   .tile-name {
@@ -86,19 +93,39 @@ const { href, company, role, dates, more, cover } = Astro.props;
     line-height: 1.1;
     text-align: center;
     text-transform: uppercase;
+    transition: color var(--t) var(--ease);
+  }
+  .tile:hover .tile-name,
+  .tile:focus-visible .tile-name {
+    color: var(--color-accent-bright);
   }
 
   .caption {
     position: absolute;
     inset: auto 0 0;
+    isolation: isolate;
     padding: var(--space-2xs) var(--space-xs);
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+  /* The green gradient lives on its own layer so it can fade (gradients
+     themselves cannot be transitioned). */
+  .caption::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: linear-gradient(
       to top,
       var(--color-primary) 70%,
       color-mix(in srgb, var(--color-primary) 88%, transparent)
     );
-    font-size: var(--step--1);
-    line-height: 1.35;
+    opacity: 0.9;
+    transition: opacity var(--t) var(--ease);
+  }
+  .tile:hover .caption::before,
+  .tile:focus-visible .caption::before {
+    opacity: 1;
   }
   .company {
     display: block;
@@ -111,12 +138,18 @@ const { href, company, role, dates, more, cover } = Astro.props;
   .details {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 250ms ease;
+    transition: grid-template-rows var(--t) var(--ease);
   }
   .details-inner {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--t) var(--ease);
+  }
+  .tile:hover .details-inner,
+  .tile:focus-visible .details-inner {
+    opacity: 1;
   }
   .dates {
     opacity: 0.85;
@@ -152,10 +185,18 @@ const { href, company, role, dates, more, cover } = Astro.props;
       aspect-ratio: 16 / 10;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .details {
+      grid-template-rows: 1fr;
+    }
+  }
   /* Touch screens have no hover: show everything. */
   @media (hover: none) {
     .details {
       grid-template-rows: 1fr;
+    }
+    .details-inner {
+      opacity: 1;
     }
     .tile-img {
       filter: grayscale(0.3);
