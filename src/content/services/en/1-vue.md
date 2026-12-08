@@ -4,4 +4,4 @@ order: 1
 title: Full-stack web applications
 ---
 
-Web apps built end to end, from the interface to the backend and database. Historically Vue/Nuxt and PHP (Yii, own PHP frameworks); recently React, TypeScript and Supabase. Multi-tenant SaaS with Postgres row-level security.
+Web apps built end to end, from the interface to the backend and database. React, TypeScript and Vue/Nuxt on the front; Supabase and Postgres on the back, with PHP in earlier projects. Multi-tenant SaaS with Postgres row-level security. E-signatures and fleet GPS.

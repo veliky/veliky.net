@@ -4,4 +4,4 @@ order: 2
 title: Automation and bots
 ---
 
-Supabase edge functions for lead forms (Turnstile, Telegram alerts), Telegram and WhatsApp bots, a VPS pipeline publishing video to Instagram, Facebook and TikTok, Python/Playwright browser automation, LLM assistants (Gemini/OpenAI).
+Supabase edge functions, Telegram and WhatsApp bots, content machines (code-driven video with auto-publishing to Instagram, Facebook and TikTok; auto-posting listings to marketplaces), Python/Playwright automation, LLM assistants.

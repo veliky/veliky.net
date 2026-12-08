@@ -4,4 +4,4 @@ order: 2
 title: Автоматизация и боты
 ---
 
-Edge functions Supabase для лид-форм (Turnstile, уведомления в Telegram), боты для Telegram и WhatsApp, видео-пайплайн на VPS с публикацией в Instagram, Facebook и TikTok, браузерная автоматизация на Python/Playwright, LLM-ассистенты (Gemini/OpenAI).
+Edge functions Supabase, боты для Telegram и WhatsApp, контент-машины (видео, сгенерированное кодом, с автопубликацией в Instagram, Facebook и TikTok; автопубликация объявлений на маркетплейсах), автоматизация на Python/Playwright, LLM-ассистенты.

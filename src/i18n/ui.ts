@@ -17,21 +17,21 @@ export const meta: Record<Locale, Meta> = {
     title:
       "Eugene Veliky — Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
     description:
-      "Senior Full-Stack Engineer in Barcelona with about 10 years of experience. Full-stack web apps with React, TypeScript, Vue/Nuxt and PHP, plus Telegram and WhatsApp automation.",
+      "Senior Full-Stack Engineer in Barcelona with about 10 years of experience. Full-stack web apps with React, TypeScript, Vue/Nuxt and Supabase, plus Telegram and WhatsApp automation.",
   },
   ru: {
     lang: "ru",
     title:
       "Евгений Великий — Senior Full-Stack разработчик (React, Vue, TypeScript) · Барселона",
     description:
-      "Senior full-stack разработчик из Барселоны, около 10 лет опыта. Full-stack веб-приложения на React, TypeScript, Vue/Nuxt и PHP, автоматизация и боты для Telegram и WhatsApp.",
+      "Senior full-stack разработчик из Барселоны, около 10 лет опыта. Full-stack веб-приложения на React, TypeScript, Vue/Nuxt и Supabase, автоматизация и боты для Telegram и WhatsApp.",
   },
   es: {
     lang: "es",
     title:
       "Eugenio Veliky — Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
     description:
-      "Senior Full-Stack Engineer en Barcelona con unos 10 años de experiencia. Aplicaciones web full-stack con React, TypeScript, Vue/Nuxt y PHP, y automatización y bots para Telegram y WhatsApp.",
+      "Senior Full-Stack Engineer en Barcelona con unos 10 años de experiencia. Aplicaciones web full-stack con React, TypeScript, Vue/Nuxt y Supabase, y automatización y bots para Telegram y WhatsApp.",
   },
 };
 
@@ -68,7 +68,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Hi Eugene, I'm writing from veliky.net — ",
     "hero.about":
-      "About 10 years building web products end to end: React/TypeScript and Vue/Nuxt on the front, PHP and Supabase on the back. In the last six months I shipped two apps and built Telegram and WhatsApp automations.",
+      "About 10 years building web products end to end: React/TypeScript and Vue/Nuxt on the front, Node.js, Supabase and Postgres on the back. In the last six months I shipped two apps and built Telegram and WhatsApp automations.",
     "experience.intro": "Making websites since 2008.",
     "experience.readMore": "Read more >>",
     "experience.all": "All experience >>",
@@ -126,7 +126,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Привет, Eugene! Пишу с veliky.net — ",
     "hero.about":
-      "Около 10 лет делаю веб-продукты целиком: фронтенд на React/TypeScript и Vue/Nuxt, бэкенд на PHP и Supabase. За последние полгода выпустил два приложения и сделал автоматизации для Telegram и WhatsApp.",
+      "Около 10 лет делаю веб-продукты целиком: фронтенд на React/TypeScript и Vue/Nuxt, бэкенд на Node.js, Supabase и Postgres. За последние полгода выпустил два приложения и сделал автоматизации для Telegram и WhatsApp.",
     "experience.intro": "Делаю сайты с 2008 года.",
     "experience.readMore": "Подробнее >>",
     "experience.all": "Весь опыт >>",
@@ -184,7 +184,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Hola Eugene, te escribo desde veliky.net — ",
     "hero.about":
-      "Unos 10 años creando productos web de principio a fin: React/TypeScript y Vue/Nuxt en el frontend, PHP y Supabase en el backend. En los últimos seis meses he lanzado dos aplicaciones y he creado automatizaciones para Telegram y WhatsApp.",
+      "Unos 10 años creando productos web de principio a fin: React/TypeScript y Vue/Nuxt en el frontend, Node.js, Supabase y Postgres en el backend. En los últimos seis meses he lanzado dos aplicaciones y he creado automatizaciones para Telegram y WhatsApp.",
     "experience.intro": "Hago sitios web desde 2008.",
     "experience.readMore": "Leer más >>",
     "experience.all": "Toda la experiencia >>",
