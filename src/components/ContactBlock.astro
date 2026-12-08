@@ -8,13 +8,6 @@ interface Props {
 
 const { locale } = Astro.props;
 
-// SPEC §8: WhatsApp button with prefilled text marking the source.
-// Number is a placeholder (separate WhatsApp Business line, set later).
-const waNumber = "34XXXXXXXXX";
-const waText = encodeURIComponent(t(locale, "contacts.whatsappText"));
-const waHref = `https://wa.me/${waNumber}?text=${waText}`;
-
-// LinkedIn URL confirmed by Jack (Dec 2026).
 const linkedinHref = "https://www.linkedin.com/in/veliky/";
 const githubHref = "https://github.com/veliky";
 ---
@@ -25,9 +18,6 @@ const githubHref = "https://github.com/veliky";
       /* SPEC §8: email assembled client-side from parts; absent from static HTML. */
     }
     <a data-email-trigger href="#">{t(locale, "contacts.email")}</a>
-  </li>
-  <li>
-    <a href={waHref} rel="noopener">{t(locale, "contacts.whatsapp")}</a>
   </li>
   <li>
     <a

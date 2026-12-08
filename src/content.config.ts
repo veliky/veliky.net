@@ -26,6 +26,8 @@ const experience = defineCollection({
     company: z.string(),
     dates: z.string(),
     summary: z.string(),
+    /** Optional preview image basename in src/assets/experience (e.g. "humuun"). */
+    preview: z.string().optional(),
   }),
 });
 

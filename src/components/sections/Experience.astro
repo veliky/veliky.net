@@ -27,7 +27,7 @@ const cards = await Promise.all(
         cards.map(({ data, Content }) => (
           <article class="card">
             <ExperiencePreview
-              order={data.order}
+              preview={data.preview}
               alt={`${data.company} — ${t(locale, "experience.previewAlt")}`}
             />
             <details>

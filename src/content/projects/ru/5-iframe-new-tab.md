@@ -1,8 +1,8 @@
 ---
 locale: ru
-order: 2
+order: 5
 title: Iframe New Tab
 summary: Расширение для Chrome, открывает произвольную страницу в новых вкладках.
 ---
 
-Плейсхолдер — описание расширения Iframe New Tab для Chrome.
+Моё первое браузерное расширение, разработанное и опубликованное в Chrome Web Store.

@@ -1,8 +1,8 @@
 ---
 locale: en
-order: 2
+order: 5
 title: Iframe New Tab
 summary: Chrome extension that opens a custom page in new tabs.
 ---
 
-Placeholder — description of the Iframe New Tab Chrome extension.
+My first browser extension, built and published for the Chrome Web Store.

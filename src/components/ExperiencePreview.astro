@@ -3,19 +3,24 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
-  order: number;
+  /** Basename of the preview image in src/assets/experience; no image if unset. */
+  preview?: string;
   alt: string;
 }
 
-const { order, alt } = Astro.props;
+const { preview, alt } = Astro.props;
 
-// Resolve placeholder crops by order (exp-1.png … exp-4.png). Real per-company
-// crops are content debt; the pipeline (astro:assets, lazy, sizes) is real.
+// Real project screenshots (from the old site) keyed by basename; cards
+// without a matching preview render without an image.
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/experience/*.png",
+  "../assets/experience/*.{png,jpg,webp}",
   { eager: true },
 );
-const src = images[`../assets/experience/exp-${order}.png`]?.default;
+const src = preview
+  ? Object.entries(images).find(
+      ([path]) => path.replace(/^.*\//, "").replace(/\.[^.]+$/, "") === preview,
+    )?.[1].default
+  : undefined;
 ---
 
 {
