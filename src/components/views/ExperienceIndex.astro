@@ -44,10 +44,18 @@ const entries = await byLocale("experience", locale);
 </Page>
 
 <style>
-  /* 7 employers: 4 + 3 on wide screens, never one lonely tile. */
+  /* Max 3 tiles per row on desktop, 2 on tablet, 1 on phone. */
+  .idx {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 40rem) {
+    .idx {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   @media (min-width: 64rem) {
     .idx {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   h1 {
