@@ -26,8 +26,6 @@ const experience = defineCollection({
     company: z.string(),
     dates: z.string(),
     summary: z.string(),
-    /** Optional preview image basename in src/assets/experience (e.g. "humuun"). */
-    preview: z.string().optional(),
   }),
 });
 
@@ -39,6 +37,10 @@ const projects = defineCollection({
     order: z.number(),
     title: z.string(),
     url: z.string().url().optional(),
+    /** Extra links (store listings, related sites), shown under the description. */
+    links: z
+      .array(z.object({ label: z.string(), url: z.string().url() }))
+      .optional(),
     summary: z.string(),
   }),
 });

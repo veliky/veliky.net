@@ -1,6 +1,6 @@
 ---
 locale: en
-order: 4
+order: 5
 title: Embed Mixcloud Advanced
 url: https://wordpress.org/plugins/embed-mixcloud-advanced/
 summary: WordPress plugin for embedding Mixcloud content, published in the official plugin repository.

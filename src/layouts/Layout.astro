@@ -36,10 +36,7 @@ const personLd = {
     addressLocality: "Barcelona",
     addressCountry: "ES",
   },
-  sameAs: [
-    "https://github.com/veliky",
-    "https://www.linkedin.com/in/veliky/",
-  ],
+  sameAs: ["https://github.com/veliky", "https://www.linkedin.com/in/veliky/"],
 };
 ---
 
@@ -89,7 +86,16 @@ const personLd = {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <meta name="theme-color" content="#0b0f0c" />
+    <meta
+      name="theme-color"
+      content="#0b0f0c"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f7f8f4"
+      media="(prefers-color-scheme: light)"
+    />
 
     <script
       type="application/ld+json"

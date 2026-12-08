@@ -4,6 +4,8 @@
  * sensible defaults and will be tuned later.
  */
 :root {
+  color-scheme: dark;
+
   /* ---- Color: terminal / pixel identity, dark theme, green accent ---- */
   --color-bg: #0b0f0c;
   --color-bg-raised: #111612;
@@ -52,4 +54,29 @@
   /* ---- Misc ---- */
   --radius: 4px;
   --line-height: 1.6;
+}
+
+/*
+ * Light theme, follows the system setting (prefers-color-scheme: light).
+ * Same pixel / terminal identity: near-black text on an off-white background,
+ * dark green accent. All text colors meet WCAG AA (>= 4.5:1) on bg and surface.
+ */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --color-bg: #f7f8f4;
+    --color-bg-raised: #ffffff;
+    --color-surface: #ffffff;
+    --color-border: #9fb0a4;
+
+    --color-text: #0b0f0c;
+    --color-text-muted: #3b4a40;
+    --color-text-dim: #4a5a50;
+
+    --color-accent: #166534;
+    --color-accent-bright: #14532d;
+    --color-accent-dim: #3f6b4f;
+    --color-on-accent: #f7f8f4;
+  }
 }

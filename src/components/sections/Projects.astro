@@ -38,6 +38,17 @@ const cards = await Promise.all(
             <div class="body">
               <Content />
             </div>
+            {data.links && data.links.length > 0 && (
+              <ul class="links">
+                {data.links.map((link) => (
+                  <li>
+                    <a href={link.url} rel="noopener">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </article>
         ))
       }
@@ -68,6 +79,18 @@ const cards = await Promise.all(
   }
   h3 a:hover {
     text-decoration: underline;
+  }
+  .links {
+    list-style: none;
+    margin: var(--space-s) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-s);
+    font-size: var(--step--1);
+  }
+  .links a::before {
+    content: "→ ";
   }
   .summary {
     color: var(--color-text-muted);
