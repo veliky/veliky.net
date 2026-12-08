@@ -13,7 +13,7 @@ const { locale } = Astro.props;
 const entries = (await byLocale("experience", locale)).slice(0, 6);
 ---
 
-<section id="experience" class="section">
+<section id="experience" class="section exp-band">
   <div class="container">
     <h2>{t(locale, "section.experience")}</h2>
     <p class="intro">{t(locale, "experience.intro")}</p>
@@ -44,6 +44,26 @@ const entries = (await byLocale("experience", locale)).slice(0, 6);
 </section>
 
 <style>
+  /* Full-width tinted band for variety: page bg mixed with a little of the
+     brand green, fading in and out vertically so there are no hard edges. */
+  .exp-band {
+    --exp-tint: color-mix(
+      in srgb,
+      light-dark(#216b58, #35af95) 7%,
+      var(--color-bg)
+    );
+    background: linear-gradient(
+      to bottom,
+      var(--color-bg) 0,
+      var(--exp-tint) clamp(2rem, 6vh, 4rem),
+      var(--exp-tint) calc(100% - clamp(2rem, 6vh, 4rem)),
+      var(--color-bg) 100%
+    );
+  }
+  /* The inner tile strip shares the section tint instead of its own band. */
+  .exp-band .band {
+    background: transparent;
+  }
   /* Max 3 tiles per row on desktop (2 rows of 3), 2 on tablet, 1 on phone. */
   .preview {
     grid-template-columns: minmax(0, 1fr);

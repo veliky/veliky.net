@@ -160,9 +160,8 @@ html.theme-fade *::after {
   /* Tighter on short screens: scale with the viewport height. */
   padding-block: clamp(var(--space-l), 7vh, var(--space-xl));
 }
-.section + .section {
-  border-top: 1px solid var(--color-border);
-}
+/* No border lines between sections: they are separated by spacing (and the
+   tinted Experience band on the home page). */
 
 /* Old-site text link: underlined with a bar, uppercase-free, glow on hover. */
 .link-more {
