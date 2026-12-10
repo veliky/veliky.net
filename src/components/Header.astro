@@ -223,6 +223,8 @@ function current(section: string | undefined) {
   /* Mobile menu button: only with JS and only on narrow screens. */
   .menu-btn {
     display: none;
+    box-sizing: border-box;
+    height: 2.5rem;
     align-items: center;
     gap: var(--space-2xs);
     margin-left: auto;
@@ -248,6 +250,7 @@ function current(section: string | undefined) {
     display: none;
   }
   .home-btn {
+    box-sizing: border-box;
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
