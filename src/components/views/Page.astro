@@ -31,7 +31,7 @@ const { locale, page, title, description } = Astro.props;
   /* Phones: no gap between the header and the first block. */
   @media (max-width: 47.99rem) {
     .inner {
-      padding-top: 0;
+      padding-top: calc(var(--container-pad) - var(--space-2xs));
     }
   }
 </style>
