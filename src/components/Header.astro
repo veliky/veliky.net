@@ -316,7 +316,30 @@ function current(section: string | undefined) {
       border-top: 1px solid var(--color-border);
     }
     .tools {
-      justify-content: space-between;
+      justify-content: center;
+    }
+    /* Phone menu: language as a wide segmented control. */
+    .tools :global(.lang) {
+      flex: 1;
+    }
+    .tools :global(.lang ul) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--radius);
+      background: light-dark(#e6e5eb, #2a2938);
+    }
+    .tools :global(.lang a) {
+      display: grid;
+      place-items: center;
+      height: 2.25rem;
+      padding: 0;
+      border-radius: 2px;
+    }
+    .tools :global(.lang a[aria-current="true"]) {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
     }
   }
 </style>
