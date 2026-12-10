@@ -39,9 +39,6 @@ const { locale } = Astro.props;
           <a class="btn" href="#" data-email-trigger
             >{t(locale, "cta.message")}</a
           >
-          <p class="price">
-            <s>$99</s> <strong>$0</strong>
-          </p>
         </div>
       </div>
       <div class="intro">
@@ -82,7 +79,7 @@ const { locale } = Astro.props;
   /* Stacked layout (phones): center the portrait. */
   @media (max-width: 33.99rem) {
     .portrait-col {
-      justify-self: center;
+      justify-self: stretch;
     }
   }
   /* Phone: one column. Tablet / small laptop: portrait + text, skills below.
@@ -259,32 +256,12 @@ const { locale } = Astro.props;
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-evenly;
       gap: var(--space-s);
     }
     .portrait-cta {
       width: 118.39px;
     }
-  }
-
-  /* Joke SaaS price tag under the button: $99 struck out, $0 highlighted. */
-  .price {
-    margin: var(--space-2xs) 0 0;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: var(--step-1);
-    line-height: 1.2;
-  }
-  .price s {
-    margin-right: 0.35em;
-    color: var(--color-text-dim);
-    text-decoration-color: #e0525a;
-    text-decoration-thickness: 0.09em;
-  }
-  .price strong {
-    color: var(--color-gold);
-    font-weight: 700;
-    font-size: 1.25em;
   }
 
   .subtitle {
