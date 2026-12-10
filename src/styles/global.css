@@ -333,3 +333,6 @@ html.theme-fade *::after {
 .cards-grid > li > * {
   flex: 1;
 }
+
+/* Phones: no double-tap / pinch zoom (iOS ignores user-scalable=no). */
+html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
