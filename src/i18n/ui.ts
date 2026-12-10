@@ -15,21 +15,21 @@ export const meta: Record<Locale, Meta> = {
   en: {
     lang: "en",
     title:
-      "Eugene Veliky — Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
+      "Eugene Veliky - Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
     description:
       "Senior Full-Stack Engineer in Barcelona with about 10 years of experience. Full-stack web apps with React, TypeScript, Vue/Nuxt and Supabase, plus Telegram and WhatsApp automation.",
   },
   ru: {
     lang: "ru",
     title:
-      "Евгений Великий — Senior Full-Stack разработчик (React, Vue, TypeScript) · Барселона",
+      "Евгений Великий - Senior Full-Stack разработчик (React, Vue, TypeScript) · Барселона",
     description:
       "Senior full-stack разработчик из Барселоны, около 10 лет опыта. Full-stack веб-приложения на React, TypeScript, Vue/Nuxt и Supabase, автоматизация и боты для Telegram и WhatsApp.",
   },
   es: {
     lang: "es",
     title:
-      "Eugenio Veliky — Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
+      "Eugenio Veliky - Senior Full-Stack Engineer (React, Vue, TypeScript) · Barcelona",
     description:
       "Senior Full-Stack Engineer en Barcelona con unos 10 años de experiencia. Aplicaciones web full-stack con React, TypeScript, Vue/Nuxt y Supabase, y automatización y bots para Telegram y WhatsApp.",
   },
@@ -93,11 +93,11 @@ export const ui: Record<Locale, Record<string, string>> = {
     "projects.work": "Work",
     "projects.pet": "Pet project",
     "page.experience.title":
-      "Experience — Eugene Veliky, Senior Full-Stack Engineer",
+      "Experience - Eugene Veliky, Senior Full-Stack Engineer",
     "page.experience.description":
       "Where Eugene Veliky has worked since 2015: companies, roles, stacks and the projects built there.",
-    "page.employer.title": "{company}: {role} — Eugene Veliky",
-    "page.projects.title": "Projects — Eugene Veliky",
+    "page.employer.title": "{company}: {role} - Eugene Veliky",
+    "page.projects.title": "Projects - Eugene Veliky",
     "page.projects.description":
       "Projects by Eugene Veliky: web apps and sites built for employers and clients, plus pet projects such as a 24/7 online radio, a Spanish verb trainer and a Chrome extension.",
     "leave.title": "You're leaving veliky.net",
@@ -160,11 +160,11 @@ export const ui: Record<Locale, Record<string, string>> = {
     "projects.work": "Работа",
     "projects.pet": "Пет-проект",
     "page.experience.title":
-      "Опыт — Евгений Великий, Senior Full-Stack разработчик",
+      "Опыт - Евгений Великий, Senior Full-Stack разработчик",
     "page.experience.description":
       "Где работал Евгений Великий с 2015 года: компании, роли, стек и проекты.",
-    "page.employer.title": "{company}: {role} — Евгений Великий",
-    "page.projects.title": "Проекты — Евгений Великий",
+    "page.employer.title": "{company}: {role} - Евгений Великий",
+    "page.projects.title": "Проекты - Евгений Великий",
     "page.projects.description":
       "Проекты Евгения Великого: веб-приложения и сайты для работодателей и клиентов, а также пет-проекты: онлайн-радио 24/7, тренажёр испанских глаголов, расширение для Chrome.",
     "leave.title": "Вы покидаете veliky.net",
@@ -227,11 +227,11 @@ export const ui: Record<Locale, Record<string, string>> = {
     "projects.work": "Trabajo",
     "projects.pet": "Proyecto personal",
     "page.experience.title":
-      "Experiencia — Eugenio Veliky, Senior Full-Stack Engineer",
+      "Experiencia - Eugenio Veliky, Senior Full-Stack Engineer",
     "page.experience.description":
       "Dónde ha trabajado Eugenio Veliky desde 2015: empresas, puestos, stack y los proyectos que hizo allí.",
-    "page.employer.title": "{company}: {role} — Eugenio Veliky",
-    "page.projects.title": "Proyectos — Eugenio Veliky",
+    "page.employer.title": "{company}: {role} - Eugenio Veliky",
+    "page.projects.title": "Proyectos - Eugenio Veliky",
     "page.projects.description":
       "Proyectos de Eugenio Veliky: aplicaciones y webs hechas para empleadores y clientes, y proyectos personales como una radio online 24/7, un entrenador de verbos en español y una extensión de Chrome.",
     "leave.title": "Vas a salir de veliky.net",
