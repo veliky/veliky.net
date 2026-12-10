@@ -226,7 +226,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "projects.employerPage": "Página de la empresa >>",
     "projects.petTitle": "Proyectos personales",
     "projects.petIntro": "Lo que he hecho para mí, fuera del trabajo.",
-    "projects.archived": "Copia archivada",
+    "projects.archived": "Archivado",
     "projects.archivedTitle":
       "Captura en web.archive.org: el sitio ya no está en línea",
     "projects.screenshot": "Captura de {title}",

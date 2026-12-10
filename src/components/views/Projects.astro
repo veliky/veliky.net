@@ -67,7 +67,7 @@ const petCards = await Promise.all(pets.map(toCard));
                 links={data.links}
                 image={data.image}
                 imageFit={data.imageFit}
-                badge={`${employer.company} · ${employer.dates.replace(/ /g, "\u00a0").replace(/[-–]/g, "\u2060$&\u2060")}`}
+                badge={`${employer.company} · ${employer.dates.replace(/(\S) (\d{4})/g, "$1\u00a0$2").replace(/ ([-–]) /g, "\u00a0$1 ")}`}
                 badgeHref={employerPath(locale, employer.key)}
                 compact
                 level={3}
