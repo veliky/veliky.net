@@ -43,6 +43,25 @@ function current(section: string | undefined) {
     }
     <a href={localizedPath(locale)} class="home-link">{t(locale, "name")}</a>
 
+    {/* Phone bar: home icon, theme switch in the middle, menu on the right. */}
+    <a href={home} class="home-btn" aria-label={t(locale, "nav.home")} title={t(locale, "nav.home")}>
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        focusable="false"
+        shape-rendering="crispEdges"
+      >
+        <path
+          d="M11 2h2v2h-2zM9 4h2v2H9zm4 0h2v2h-2zM7 6h2v2H7zm8 0h2v2h-2zM5 8h2v2H5zm12 0h2v2h-2zM3 10h2v2H3zm16 0h2v2h-2zM5 12h2v10H5zm12 0h2v10h-2zM7 20h2v2H7zm8 0h2v2h-2zM9 14h6v2H9zm0 2h2v6H9zm4 0h2v6h-2z"
+          fill="currentColor"></path>
+      </svg>
+    </a>
+    <div class="bar-theme">
+      <ThemeToggle locale={locale} />
+    </div>
+
     <button
       type="button"
       class="menu-btn"
@@ -83,7 +102,9 @@ function current(section: string | undefined) {
       </nav>
       <div class="tools">
         <LangSwitcher current={locale} page={page} />
-        <ThemeToggle locale={locale} />
+        <div class="tools-theme">
+          <ThemeToggle locale={locale} />
+        </div>
       </div>
     </div>
   </div>
@@ -221,6 +242,27 @@ function current(section: string | undefined) {
     border-color: var(--color-accent);
   }
 
+  /* Phone-bar items: hidden on wide screens. */
+  .home-btn,
+  .bar-theme {
+    display: none;
+  }
+  .home-btn {
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    transition:
+      color var(--t) var(--ease),
+      border-color var(--t) var(--ease);
+  }
+  .home-btn:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
   /* Landscape phones and other very short screens: a sticky header would
      eat a third of the screen, so it scrolls away with the page. */
   @media (max-height: 32rem) {
@@ -232,6 +274,18 @@ function current(section: string | undefined) {
   @media (max-width: 61.99rem) {
     :global(.js) .menu-btn {
       display: inline-flex;
+      margin-left: 0;
+    }
+    :global(.js) .home-btn {
+      display: grid;
+    }
+    :global(.js) .bar-theme {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+    }
+    :global(.js) .tools-theme {
+      display: none;
     }
     /* Collapsed by default with JS; without JS the links simply stack. */
     :global(.js) .menu {
