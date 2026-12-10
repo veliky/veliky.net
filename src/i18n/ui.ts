@@ -69,7 +69,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Hi Eugene, I'm writing from veliky.net — ",
     "hero.about":
-      "About 10 years building web products end to end: React/TypeScript and Vue/Nuxt on the front, Node.js, Supabase and Postgres on the back. Recently I shipped two apps and built Telegram and WhatsApp automations.",
+      "I build web products end to end: React/TypeScript and Vue/Nuxt on the front, Node.js, Supabase and Postgres on the back. I ship apps to the App Store and Google Play and build Telegram and WhatsApp automations.",
     "experience.intro": "Making websites since 2008.",
     "experience.readMore": "Read more >>",
     "experience.all": "All experience >>",
@@ -138,7 +138,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Привет, Eugene! Пишу с veliky.net — ",
     "hero.about":
-      "Около 10 лет делаю веб-продукты целиком: фронтенд на React/TypeScript и Vue/Nuxt, бэкенд на Node.js, Supabase и Postgres. Недавно выпустил два приложения и сделал автоматизации для Telegram и WhatsApp.",
+      "Делаю веб-продукты целиком: фронтенд на React/TypeScript и Vue/Nuxt, бэкенд на Node.js, Supabase и Postgres. Выпускаю приложения в App Store и Google Play, делаю автоматизации для Telegram и WhatsApp.",
     "experience.intro": "Делаю сайты с 2008 года.",
     "experience.readMore": "Подробнее >>",
     "experience.all": "Весь опыт >>",
@@ -207,7 +207,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "contacts.github": "GitHub",
     "contacts.whatsappText": "Hola Eugene, te escribo desde veliky.net — ",
     "hero.about":
-      "Unos 10 años creando productos web de principio a fin: React/TypeScript y Vue/Nuxt en el frontend, Node.js, Supabase y Postgres en el backend. Recientemente he lanzado dos aplicaciones y he creado automatizaciones para Telegram y WhatsApp.",
+      "Creo productos web de principio a fin: React/TypeScript y Vue/Nuxt en el frontend, Node.js, Supabase y Postgres en el backend. Publico aplicaciones en App Store y Google Play y creo automatizaciones para Telegram y WhatsApp.",
     "experience.intro": "Hago sitios web desde 2008.",
     "experience.readMore": "Leer más >>",
     "experience.all": "Toda la experiencia >>",
