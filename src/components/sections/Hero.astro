@@ -247,6 +247,29 @@ const { locale } = Astro.props;
     }
   }
 
+  /* Phones (stacked card): the square "Get in touch" button sits next to the
+     portrait when there is room, same width as the portrait; wraps under it
+     otherwise. */
+  @media (max-width: 33.99rem) {
+    .portrait-col {
+      width: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-s);
+    }
+    .portrait-cta {
+      width: 118.39px;
+    }
+    .portrait-cta .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 6rem;
+    }
+  }
+
   .subtitle {
     margin: 0 0 var(--space-2xs);
     color: var(--color-heading);
