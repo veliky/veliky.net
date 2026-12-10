@@ -1,7 +1,7 @@
 ---
 locale: es
 order: 2
-title: Obra Rápida (Revoko)
+title: Obra Rápida
 url: https://enterprise.revoko.app/
 summary: Plataforma multi-tenant y app para trabajadores de empresas de construcción.
 links:

@@ -1,7 +1,7 @@
 ---
 locale: ru
 order: 2
-title: Obra Rápida (Revoko)
+title: Obra Rápida
 url: https://enterprise.revoko.app/
 summary: Мультитенантная платформа и приложение для рабочих строительных компаний.
 links:

@@ -53,6 +53,7 @@ const external = url && !url.startsWith("/");
           widths={[400, 800]}
           sizes="(min-width: 75rem) 360px, (min-width: 40rem) 45vw, 100vw"
         />
+        {archived && <p class="archived on-shot">{t(locale, "projects.archived")}</p>}
       </div>
     )
   }
@@ -86,7 +87,7 @@ const external = url && !url.startsWith("/");
         </p>
       )
     }
-    {archived && <p class="archived">{t(locale, "projects.archived")}</p>}
+    {archived && !image && <p class="archived">{t(locale, "projects.archived")}</p>}
     <p class="summary">{summary}</p>
     {
       !compact && Astro.slots.has("default") && (
@@ -138,6 +139,7 @@ const external = url && !url.startsWith("/");
       0 6px 18px color-mix(in srgb, var(--color-accent) 22%, transparent);
   }
   .shot {
+    position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-bottom: 1px solid var(--color-border);
@@ -219,6 +221,18 @@ const external = url && !url.startsWith("/");
     color: var(--color-text-muted);
     font-size: var(--step--1);
   }
+  /* Badge pinned to the screenshot's top-right corner. */
+  .archived.on-shot {
+    position: absolute;
+    top: var(--space-2xs);
+    right: var(--space-2xs);
+    z-index: 1;
+    padding: 0.1em var(--space-2xs);
+    background: color-mix(in srgb, var(--color-bg-raised) 88%, transparent);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    pointer-events: none;
+  }
   .summary {
     margin: 0;
   }
@@ -276,7 +290,10 @@ const external = url && !url.startsWith("/");
     padding: var(--space-xs) var(--space-s) var(--space-s);
   }
   .compact .title {
+    overflow: hidden;
     font-size: var(--step-0);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .compact .summary {
     display: -webkit-box;
