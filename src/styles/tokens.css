@@ -17,6 +17,10 @@
   /* Inset areas, e.g. behind screenshots. */
   --color-surface: light-dark(#ffffff, #17161f);
   --color-border: light-dark(#c9c7d6, #34324a);
+  /* Buttons: white fill on the light theme's grey page; the pixel "drop"
+     under .btn is grey there (a white one looked like a smudge). */
+  --btn-bg: light-dark(#ffffff, transparent);
+  --btn-drop: light-dark(#d9d7e3, #17161f);
   /* Full-width strip behind tile rows. */
   --color-band: light-dark(#e4e2ec, #17161f);
   /* Home section bands, echoing the old site's variety (dark: old

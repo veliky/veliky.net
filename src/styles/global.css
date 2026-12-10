@@ -243,7 +243,8 @@ html.theme-fade *::after {
   padding: var(--space-2xs) var(--space-m);
   border: 2px solid var(--color-accent);
   border-radius: 0.5rem;
-  box-shadow: 0 0.25em 0 var(--color-surface);
+  background-color: var(--btn-bg);
+  box-shadow: 0 0.25em 0 var(--btn-drop);
   color: var(--color-accent);
   font-family: var(--font-pixel);
   font-size: var(--step-0);
@@ -262,7 +263,7 @@ html.theme-fade *::after {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
   box-shadow:
-    0 0.25em 0 var(--color-surface),
+    0 0.25em 0 var(--btn-drop),
     0 0 16px color-mix(in srgb, var(--color-accent) 45%, transparent);
 }
 .btn:active {
