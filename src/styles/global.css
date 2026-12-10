@@ -159,6 +159,8 @@ html.theme-fade *::after {
 .section {
   /* Tighter on short screens: scale with the viewport height. */
   padding-block: clamp(var(--space-l), 7vh, var(--space-xl));
+  /* Half the gap above section headings. */
+  padding-top: calc(clamp(var(--space-l), 7vh, var(--space-xl)) / 2);
 }
 /* No border lines between sections: they are separated by spacing and by
    background tone only, as on the old site.
