@@ -35,11 +35,14 @@ const { locale } = Astro.props;
           style={`--portrait-dark: url("${portrait.src}"); --portrait-light: url("${portraitWhite.src}");`}
         >
         </div>
-        <p class="portrait-cta">
+        <div class="portrait-cta">
           <a class="btn" href="#" data-email-trigger
-            >{t(locale, "cta.getInTouch")}</a
+            >{t(locale, "cta.message")}</a
           >
-        </p>
+          <p class="price">
+            <s>$99</s> <strong>$0</strong>
+          </p>
+        </div>
       </div>
       <div class="intro">
         <p class="subtitle">{t(locale, "hero.subtitle")}</p>
@@ -262,6 +265,26 @@ const { locale } = Astro.props;
     .portrait-cta {
       width: 118.39px;
     }
+  }
+
+  /* Joke SaaS price tag under the button: $99 struck out, $0 highlighted. */
+  .price {
+    margin: var(--space-2xs) 0 0;
+    text-align: center;
+    font-family: var(--font-pixel);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .price s {
+    margin-right: 0.35em;
+    color: var(--color-text-dim);
+    text-decoration-color: #e0525a;
+    text-decoration-thickness: 0.09em;
+  }
+  .price strong {
+    color: var(--color-accent-bright);
+    font-weight: inherit;
+    font-size: 1.25em;
   }
 
   .subtitle {
