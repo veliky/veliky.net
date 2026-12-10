@@ -39,6 +39,10 @@ const { locale } = Astro.props;
           <a class="btn" href="#" data-email-trigger
             >{t(locale, "cta.message")}</a
           >
+          <p class="presence" data-presence="offline">
+            <span class="presence-dot" aria-hidden="true"></span>
+            <span class="presence-label">{t(locale, "presence.offline")}</span>
+          </p>
         </div>
       </div>
       <div class="intro">
@@ -268,6 +272,36 @@ const { locale } = Astro.props;
     .portrait-cta {
       width: 118.39px;
     }
+  }
+
+  /* Presence badge under the button. Static "offline" for now; later a
+     status endpoint can flip data-presence to "online" (red dot). */
+  .presence {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    width: fit-content;
+    margin: var(--space-xs) auto 0;
+    padding: 0.2em 0.75em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-bg-raised), #000 10%);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .presence-dot {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--color-text-dim);
+  }
+  .presence[data-presence="online"] .presence-dot {
+    background: #e0525a;
+    box-shadow: 0 0 0.4em #e0525a;
   }
 
   .subtitle {
