@@ -74,7 +74,13 @@ const { locale } = Astro.props;
 
 <style>
   .hero {
-    padding-block: 0 clamp(var(--space-m), 5vh, var(--space-xl));
+    padding-block: clamp(var(--space-m), 5vh, var(--space-xl));
+  }
+  /* Phones: the card starts right under the header. */
+  @media (max-width: 47.99rem) {
+    .hero {
+      padding-top: 0;
+    }
   }
   /* Stacked layout (phones): center the portrait. */
   @media (max-width: 33.99rem) {
