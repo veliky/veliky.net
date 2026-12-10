@@ -200,7 +200,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "section.projects": "Proyectos",
     "cta.getInTouch": "Escríbeme",
     "cta.message": "Escríbeme",
-    "presence.offline": "Desconectado",
+    "presence.offline": "Offline",
     "contacts.email": "Email",
     "contacts.whatsapp": "WhatsApp",
     "contacts.linkedin": "LinkedIn",
