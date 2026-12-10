@@ -23,7 +23,7 @@ const entries = await byLocale("experience", locale);
     <h1>{t(locale, "section.experience")}</h1>
     <p class="intro">{t(locale, "experience.intro")}</p>
   </div>
-  <div class="band">
+  <div class="band band-fade">
     <ul class="container tiles idx">
       {
         entries.map(({ data }) => (
@@ -65,5 +65,15 @@ const entries = await byLocale("experience", locale);
     margin: 0 0 var(--space-l);
     color: var(--color-accent-bright);
     text-shadow: var(--glow);
+  }
+  /* The band is the last thing before the footer: fade its bottom into the
+     page background so there is no hard horizontal edge (both themes). */
+  .band-fade {
+    background: linear-gradient(
+      to bottom,
+      var(--color-band) 0,
+      var(--color-band) calc(100% - 3.5rem),
+      transparent 100%
+    );
   }
 </style>

@@ -206,8 +206,8 @@ html.theme-fade *::after {
     to bottom,
     var(--color-section-darker) 0,
     var(--color-section-lighter) clamp(2.5rem, 7vh, 5rem),
-    var(--color-section-lighter) calc(100% - clamp(2.5rem, 7vh, 5rem)),
-    var(--color-bg) 100%
+    var(--color-section-lighter) calc(100% - clamp(6rem, 16vh, 10rem)),
+    transparent 100%
   );
 }
 
