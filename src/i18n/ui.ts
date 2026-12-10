@@ -88,7 +88,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "projects.employerPage": "Employer page >>",
     "projects.petTitle": "Pet projects",
     "projects.petIntro": "Things I built for myself, outside of work.",
-    "projects.archived": "Archived copy",
+    "projects.archived": "Archived",
     "projects.archivedTitle":
       "Snapshot on web.archive.org: the site is no longer online",
     "projects.screenshot": "Screenshot of {title}",
@@ -157,7 +157,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     "projects.employerPage": "Страница работодателя >>",
     "projects.petTitle": "Пет-проекты",
     "projects.petIntro": "То, что я делал для себя, вне работы.",
-    "projects.archived": "Архивная копия",
+    "projects.archived": "В архиве",
     "projects.archivedTitle":
       "Снимок на web.archive.org: сайт больше не работает",
     "projects.screenshot": "Скриншот: {title}",
