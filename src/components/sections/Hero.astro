@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import portrait from "../../assets/portrait-accent.png";
-import portraitWhite from "../../assets/portrait-white.png";
+import portrait from "../../assets/portrait-old-accent.png";
+import portraitWhite from "../../assets/portrait-old-white.png";
 import ContactBlock from "../ContactBlock.astro";
 import Skills from "../Skills.astro";
 import { t } from "../../i18n/ui";
@@ -29,28 +28,12 @@ const { locale } = Astro.props;
   <div class="container">
     <div class="card">
       <div class="portrait-col" id="profile">
-        <div class="portrait-frame">
-          <Image
-            class="portrait portrait-dark"
-            src={portrait}
-            alt={t(locale, "hero.portraitAlt")}
-            width={516}
-            height={600}
-            format="webp"
-            quality={90}
-            loading="eager"
-          />
-          <Image
-            class="portrait portrait-light"
-            src={portraitWhite}
-            alt=""
-            aria-hidden="true"
-            width={516}
-            height={600}
-            format="webp"
-            quality={90}
-            loading="eager"
-          />
+        <div
+          class="portrait-frame"
+          role="img"
+          aria-label={t(locale, "hero.portraitAlt")}
+          style={`--portrait-dark: url("${portrait.src}"); --portrait-light: url("${portraitWhite.src}");`}
+        >
         </div>
         <p class="portrait-cta">
           <a class="btn" href="#" data-email-trigger
@@ -139,9 +122,6 @@ const { locale } = Astro.props;
       grid-template-columns: auto minmax(0, 1fr) minmax(14rem, 19rem);
       gap: var(--space-l);
     }
-    .portrait-col {
-      width: 150px;
-    }
     .side {
       grid-column: auto;
       padding: 0 0 0 var(--space-m);
@@ -161,9 +141,6 @@ const { locale } = Astro.props;
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-s);
-    /* Old-site portrait size, measured on Jack's old-site screenshot
-       (glyph block ~303x362 px at 2x => ~150x180 CSS px). */
-    width: min(150px, 50vw);
     scroll-margin-top: 5rem;
   }
   .portrait-cta {
@@ -174,54 +151,102 @@ const { locale } = Astro.props;
     padding-inline: var(--space-2xs);
     text-align: center;
   }
+  /* Portrait: 1:1 copy of the old site's div.evp-profile__avatar and its
+     :before (same image asset, same frame size, background-size, offset and
+     opacity), per breakpoint. Only the colours are ours: dark theme = the
+     old accent-green asset, light theme = the same asset recoloured white,
+     both on the dark backing #1e1d29.
+       base (>=1600px, root 20px): 220x260, bg 239.98px, top -40px
+       xs   (<=575px,  root 16px): 118.39x144, bg 128.88px, top -3.2px
+       sm   (576-767,  root 20px): 165x195, bg 179.985px, top -10px
+       md   (768-991,  root 20px): 220x260, bg 239.98px, top -40px
+       lg/xl(992-1599, root 16px): 150x180, bg 166.141px, top -12.8px
+     The :before is shifted up and is as tall as the frame, so it is clipped
+     at the frame's bottom edge (the old profile card ends there too). */
+  .portrait-col {
+    width: 220px;
+  }
   .portrait-frame {
+    --av-w: 220px;
+    --av-h: 260px;
+    --av-bg: 239.98px;
+    --av-top: -40px;
     position: relative;
-    width: 100%;
-    /* Old site: div.evp-profile__avatar is 150x180 CSS px (DevTools). */
-    aspect-ratio: 150 / 180;
-    border-radius: 2px;
+    width: var(--av-w);
+    height: var(--av-h);
     background: #1e1d29;
-    overflow: hidden;
+    /* Old avatar :before sticks out above its box (overflow visible there);
+       clip only at the bottom edge, where the old profile card ends. */
+    overflow: visible;
+    clip-path: inset(var(--av-top) 0 0 0);
   }
-  /* Zoom/crop so the 150x180 frame shows only the head: the source image
-     (516x600) is scaled so that its rows 0..470 fill the frame height, and
-     the bottom of the frame falls at the chin/neck line. Neck and shoulders
-     are cut off, as Jack asked. */
-  .portrait-frame :global(.portrait) {
+  .portrait-frame::before,
+  .portrait-frame::after {
+    content: "";
     position: absolute;
-    top: 0;
-    left: 50%;
-    width: auto;
-    max-width: none;
-    height: calc(100% * 600 / 470);
-    transform: translateX(-50%);
+    left: 0;
+    top: var(--av-top);
+    width: var(--av-w);
+    height: var(--av-h);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: var(--av-bg) auto;
   }
-  .portrait-frame :global(.portrait-light) {
+  .portrait-frame::before {
+    background-image: var(--portrait-dark);
+  }
+  .portrait-frame::after {
+    background-image: var(--portrait-light);
     display: none;
   }
-  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-dark) {
+  :global(:root[data-theme="light"]) .portrait-frame::before {
     display: none;
   }
-  :global(:root[data-theme="light"]) .portrait-frame :global(.portrait-light) {
+  :global(:root[data-theme="light"]) .portrait-frame::after {
     display: block;
   }
   @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-dark) {
+    :global(:root:not([data-theme])) .portrait-frame::before {
       display: none;
     }
-    :global(:root:not([data-theme])) .portrait-frame :global(.portrait-light) {
+    :global(:root:not([data-theme])) .portrait-frame::after {
       display: block;
     }
   }
-  /* Both themes: dark backing panel in the dark page colour #1e1d29.
-     Dark theme: accent (teal) glyphs. Light theme: muted white glyphs
-     (#f4fbf8), as Jack asked. */
-  /* Short screens (landscape phones, wide laptops): smaller portrait. */
-  @media (max-height: 40rem) {
+  @media (max-width: 575px) {
     .portrait-col {
-      width: min(150px, 30vw);
+      width: 118.39px;
+    }
+    .portrait-frame {
+      --av-w: 118.39px;
+      --av-h: 144px;
+      --av-bg: 128.88px;
+      --av-top: -3.2px;
     }
   }
+  @media (min-width: 576px) and (max-width: 767px) {
+    .portrait-col {
+      width: 165px;
+    }
+    .portrait-frame {
+      --av-w: 165px;
+      --av-h: 195px;
+      --av-bg: 179.985px;
+      --av-top: -10px;
+    }
+  }
+  @media (min-width: 992px) and (max-width: 1599px) {
+    .portrait-col {
+      width: 150px;
+    }
+    .portrait-frame {
+      --av-w: 150px;
+      --av-h: 180px;
+      --av-bg: 166.141px;
+      --av-top: -12.8px;
+    }
+  }
+
   .subtitle {
     margin: 0 0 var(--space-2xs);
     color: var(--color-heading);
