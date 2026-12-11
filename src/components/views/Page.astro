@@ -28,8 +28,8 @@ const { locale, page, title, description } = Astro.props;
   .inner {
     padding-block: var(--space-l) var(--space-xl);
   }
-  /* Phones: no gap between the header and the first block. */
-  @media (max-width: 47.99rem) {
+  /* Phones and tablets: the bar is at the bottom; top gap = side padding. */
+  @media (max-width: 61.99rem) {
     .inner {
       padding-top: var(--container-pad);
     }

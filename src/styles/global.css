@@ -14,6 +14,12 @@ html {
   scroll-padding-top: 5rem;
   scroll-behavior: smooth;
 }
+/* Phones and tablets: the bar floats at the bottom, nothing to clear on top. */
+@media (max-width: 61.99rem) {
+  html.js {
+    scroll-padding-top: var(--container-pad);
+  }
+}
 
 body {
   margin: 0;
