@@ -12,6 +12,8 @@ interface Props {
 
 const { locale, page = "/" } = Astro.props;
 const home = localizedPath(locale);
+// On the home page the house button scrolls back to the top instead.
+const isHome = page === "/";
 
 // Home sections are anchors; experience and pet projects are pages.
 const navItems = [
@@ -44,7 +46,7 @@ function current(section: string | undefined) {
     <a href={localizedPath(locale)} class="home-link">{t(locale, "name")}</a>
 
     {/* Phone bar: home icon, theme switch in the middle, menu on the right. */}
-    <a href={home} class="home-btn" aria-label={t(locale, "nav.home")} title={t(locale, "nav.home")}>
+    <a href={isHome ? "#top" : home} class="home-btn" aria-label={t(locale, "nav.home")} title={t(locale, "nav.home")}>
       <svg
         viewBox="0 0 24 24"
         width="24"
@@ -140,6 +142,20 @@ function current(section: string | undefined) {
       setOpen(false);
     }
   });
+  // Home page: the house button scrolls to the top every time, even when
+  // the URL already ends in #top (a plain anchor would do nothing then).
+  const homeBtn = header?.querySelector<HTMLAnchorElement>(".home-btn");
+  if (homeBtn?.getAttribute("href") === "#top") {
+    homeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      setOpen(false);
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      if (location.hash === "#top") {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+    });
+  }
   document.addEventListener("keydown", (e) => {
     if (
       e.key === "Escape" &&
