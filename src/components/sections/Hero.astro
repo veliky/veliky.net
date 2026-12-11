@@ -165,10 +165,10 @@ const { locale } = Astro.props;
      the same image in both themes. Previous ASCII portraits stay in
      src/assets in case we revert. */
   .portrait-col {
-    width: 220px;
+    width: 150px;
   }
   .portrait-frame {
-    --av-d: 220px;
+    --av-d: 150px;
     position: relative;
     width: var(--av-d);
     height: var(--av-d);
@@ -186,31 +186,6 @@ const { locale } = Astro.props;
     object-fit: cover;
     image-rendering: auto;
   }
-  @media (max-width: 575px) {
-    .portrait-col {
-      width: 118.39px;
-    }
-    .portrait-frame {
-      --av-d: 118.39px;
-    }
-  }
-  @media (min-width: 576px) and (max-width: 767px) {
-    .portrait-col {
-      width: 165px;
-    }
-    .portrait-frame {
-      --av-d: 165px;
-    }
-  }
-  @media (min-width: 992px) and (max-width: 1599px) {
-    .portrait-col {
-      width: 150px;
-    }
-    .portrait-frame {
-      --av-d: 150px;
-    }
-  }
-
   /* Phones (stacked card): the square "Get in touch" button sits next to the
      portrait when there is room, same width as the portrait; wraps under it
      otherwise. */
@@ -223,8 +198,10 @@ const { locale } = Astro.props;
       justify-content: space-evenly;
       gap: var(--space-s);
     }
+    /* Button keeps its natural width so it still fits beside the 150px
+       circle (t193) on phones. */
     .portrait-cta {
-      width: 118.39px;
+      width: auto;
     }
   }
 
