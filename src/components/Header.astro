@@ -391,7 +391,11 @@ function current(section: string | undefined) {
       z-index: 20;
       border: 1px solid var(--color-border);
       border-radius: var(--radius);
-      background-color: var(--color-bg-raised);
+      /* Gray island, same gray as its border (try-out, t182). Inner
+         outlines use a contrasting tone so they stay visible on it. */
+      --island-bg: var(--color-border);
+      --island-line: light-dark(#a9a7ba, #4a4866);
+      background-color: var(--island-bg);
       backdrop-filter: none;
       /* Even gray outline around the whole island instead of a bottom drop. */
       box-shadow:
@@ -455,6 +459,16 @@ function current(section: string | undefined) {
   @media (max-width: 21.25rem) {
     .header-inner {
     column-gap: var(--space-3xs);
+    }
+  }
+  @media (max-width: 61.99rem) {
+    .home-btn,
+    .menu-btn,
+    .bar-theme :global(.theme-toggle) {
+      border-color: var(--island-line);
+    }
+    nav a {
+      border-top-color: var(--island-line);
     }
   }
 </style>
