@@ -110,6 +110,9 @@ function current(section: string | undefined) {
   </div>
 </header>
 
+{/* Phone menu: dims the page behind the open bottom island. */}
+<div class="menu-backdrop" aria-hidden="true"></div>
+
 <script>
   const header = document.querySelector<HTMLElement>(".site-header");
   const button = header?.querySelector<HTMLButtonElement>(".menu-btn");
@@ -370,8 +373,9 @@ function current(section: string | undefined) {
       border-radius: var(--radius);
       background-color: var(--color-bg-raised);
       backdrop-filter: none;
+      /* Even gray outline around the whole island instead of a bottom drop. */
       box-shadow:
-        0 0.25rem 0 var(--btn-drop),
+        0 0 0 0.25rem var(--btn-drop),
         var(--shadow-card);
     }
     .header-inner {
@@ -397,6 +401,34 @@ function current(section: string | undefined) {
         3.5rem + var(--space-s) + var(--container-pad) +
           env(safe-area-inset-bottom, 0px)
       );
+    }
+  }
+
+  .menu-backdrop {
+    display: none;
+  }
+  /* Phone menu open: dim everything behind the island. */
+  @media (max-width: 61.99rem) {
+    :global(.js) .menu-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      background: light-dark(rgb(30 29 41 / 0.45), rgb(10 9 16 / 0.7));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity var(--t) var(--ease),
+        visibility 0s linear var(--t);
+    }
+    :global(.js) .site-header[data-open] ~ .menu-backdrop {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity var(--t) var(--ease),
+        visibility 0s;
     }
   }
 </style>
