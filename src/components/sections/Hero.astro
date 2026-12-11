@@ -1,6 +1,5 @@
 ---
-import portrait from "../../assets/portrait-old-accent.png";
-import portraitWhiteTeal from "../../assets/portrait-old-white-teal.png";
+import portraitPixel from "../../assets/portrait-pixel.png";
 import ContactBlock from "../ContactBlock.astro";
 import Skills from "../Skills.astro";
 import { t } from "../../i18n/ui";
@@ -32,8 +31,8 @@ const { locale } = Astro.props;
           class="portrait-frame"
           role="img"
           aria-label={t(locale, "hero.portraitAlt")}
-          style={`--portrait-dark: url("${portrait.src}"); --portrait-light: url("${portraitWhiteTeal.src}");`}
         >
+          <img src={portraitPixel.src} width={portraitPixel.width} height={portraitPixel.height} alt="" />
         </div>
         <div class="portrait-cta">
           <a class="btn" href="#" data-email-trigger
@@ -162,86 +161,37 @@ const { locale } = Astro.props;
     padding-inline: var(--space-2xs);
     text-align: center;
   }
-  /* Portrait: 1:1 copy of the old site's div.evp-profile__avatar and its
-     :before (same image asset, same frame size, background-size, offset and
-     opacity), per breakpoint. Only the colours are ours: dark theme = the
-     old accent-green asset, light theme = the same asset recoloured white,
-     both on the dark backing #1e1d29.
-       base (>=1600px, root 20px): 220x260, bg 239.98px, top -40px
-       xs   (<=575px,  root 16px): 118.39x144, bg 128.88px, top -3.2px
-       sm   (576-767,  root 20px): 165x195, bg 179.985px, top -10px
-       md   (768-991,  root 20px): 220x260, bg 239.98px, top -40px
-       lg/xl(992-1599, root 16px): 150x180, bg 166.141px, top -12.8px
-     The :before is shifted up and is as tall as the frame, so it is clipped
-     at the frame's bottom edge (the old profile card ends there too). */
+  /* Portrait (t192): pixel-art head cropped at the collar, in a circle,
+     the same image in both themes. Previous ASCII portraits stay in
+     src/assets in case we revert. */
   .portrait-col {
     width: 220px;
   }
   .portrait-frame {
-    --av-w: 220px;
-    --av-h: 260px;
-    --av-bg: 239.98px;
-    --av-top: 0px;
+    --av-d: 220px;
     position: relative;
-    width: var(--av-w);
-    height: var(--av-h);
-    background: #1e1d29;
-    /* Old avatar :before sticks out above its box (overflow visible there);
-       clip only at the bottom edge, where the old profile card ends. */
-    overflow: visible;
-    clip-path: inset(var(--av-top) 0 0 0);
+    width: var(--av-d);
+    height: var(--av-d);
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    background: #fbf8f1;
   }
-  .portrait-frame::before,
-  .portrait-frame::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: var(--av-top);
-    width: var(--av-w);
-    height: var(--av-h);
-    background-repeat: no-repeat;
-    background-position: top center;
-    background-size: var(--av-bg) auto;
-  }
-  .portrait-frame::before {
-    background-image: var(--portrait-dark);
-  }
-  .portrait-frame::after {
-    background-image: var(--portrait-light);
-    display: none;
-  }
-  /* Light theme: teal backing with the white portrait (variant 4, t187). */
-  :global(:root[data-theme="light"]) .portrait-frame {
-    background: #1f6f78;
-  }
-  @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme])) .portrait-frame {
-      background: #1f6f78;
-    }
-  }
-  :global(:root[data-theme="light"]) .portrait-frame::before {
-    display: none;
-  }
-  :global(:root[data-theme="light"]) .portrait-frame::after {
+  .portrait-frame img {
     display: block;
-  }
-  @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme])) .portrait-frame::before {
-      display: none;
-    }
-    :global(:root:not([data-theme])) .portrait-frame::after {
-      display: block;
-    }
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: auto;
   }
   @media (max-width: 575px) {
     .portrait-col {
       width: 118.39px;
     }
     .portrait-frame {
-      --av-w: 118.39px;
-      --av-h: 144px;
-      --av-bg: 128.88px;
-      --av-top: 0px;
+      --av-d: 118.39px;
     }
   }
   @media (min-width: 576px) and (max-width: 767px) {
@@ -249,10 +199,7 @@ const { locale } = Astro.props;
       width: 165px;
     }
     .portrait-frame {
-      --av-w: 165px;
-      --av-h: 195px;
-      --av-bg: 179.985px;
-      --av-top: 0px;
+      --av-d: 165px;
     }
   }
   @media (min-width: 992px) and (max-width: 1599px) {
@@ -260,10 +207,7 @@ const { locale } = Astro.props;
       width: 150px;
     }
     .portrait-frame {
-      --av-w: 150px;
-      --av-h: 180px;
-      --av-bg: 166.141px;
-      --av-top: 0px;
+      --av-d: 150px;
     }
   }
 
