@@ -389,15 +389,15 @@ function current(section: string | undefined) {
       left: calc(var(--container-pad) * 1.5);
       right: calc(var(--container-pad) * 1.5);
       z-index: 20;
-      border: 1px solid var(--color-border);
+      border: 0;
       border-radius: var(--radius);
       /* Same gray as the page background behind the cards (t183). */
       background-color: var(--color-bg);
       backdrop-filter: none;
-      /* Even gray outline around the whole island instead of a bottom drop. */
+      /* No border or outline: a soft floating shadow lifts the island (t184). */
       box-shadow:
-        0 0 0 0.125rem var(--btn-drop),
-        var(--shadow-card);
+        0 2px 6px light-dark(rgb(30 29 41 / 0.12), rgb(0 0 0 / 0.5)),
+        0 8px 28px light-dark(rgb(30 29 41 / 0.22), rgb(0 0 0 / 0.7));
     }
     .header-inner {
       max-width: none;
