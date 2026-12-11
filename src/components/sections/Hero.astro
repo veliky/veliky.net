@@ -1,6 +1,6 @@
 ---
 import portrait from "../../assets/portrait-old-accent.png";
-import portraitWhite from "../../assets/portrait-old-white.png";
+import portraitBlack from "../../assets/portrait-old-black.png";
 import ContactBlock from "../ContactBlock.astro";
 import Skills from "../Skills.astro";
 import { t } from "../../i18n/ui";
@@ -32,7 +32,7 @@ const { locale } = Astro.props;
           class="portrait-frame"
           role="img"
           aria-label={t(locale, "hero.portraitAlt")}
-          style={`--portrait-dark: url("${portrait.src}"); --portrait-light: url("${portraitWhite.src}");`}
+          style={`--portrait-dark: url("${portrait.src}"); --portrait-light: url("${portraitBlack.src}");`}
         >
         </div>
         <div class="portrait-cta">
@@ -209,6 +209,15 @@ const { locale } = Astro.props;
   .portrait-frame::after {
     background-image: var(--portrait-light);
     display: none;
+  }
+  /* Light theme: no dark backing, the portrait is dark ink on the card. */
+  :global(:root[data-theme="light"]) .portrait-frame {
+    background: transparent;
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .portrait-frame {
+      background: transparent;
+    }
   }
   :global(:root[data-theme="light"]) .portrait-frame::before {
     display: none;
